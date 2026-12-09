@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>E</title>
+<title>New Tab</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--mute:#667089;--acc:#3a5bd9;--line:#dde2ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--text:#f5f5f5;--mute:#a3a3a3;--acc:#fff;--line:#2e2e2e}}
@@ -115,11 +115,10 @@ details.ab li{margin-bottom:4px}
         </ul>
         <h3>Updates</h3>
         <ul>
+          <li>Downloaded target HTML files now automatically launch inside an about:blank window when opened.</li>
           <li>Added local preview bypass when opened via <code>file://</code>, <code>localhost</code>, or <code>?preview=1</code>.</li>
           <li>Added search bar to Links, click-to-sync on Links items, and Games/Links browsing in Search.</li>
-          <li>Added one-click download for items and about:blank targets.</li>
           <li>Replaced the bottom banner with the browser banner and Interstellar button.</li>
-          <li>Vault: downloading is open to everyone, copying needs a password.</li>
         </ul>
       </div>
     </details>
@@ -414,26 +413,18 @@ function saveHtmlFile(html,filename){
   a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},4000);
 }
+function buildBlankLauncherHtml(targetUrl,label){
+  var safeJsonUrl=JSON.stringify(targetUrl).replace(/</g,"\\u003c");
+  var safeTitle=(label||targetUrl).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeTitle+'</title></head><body><script>(function(){var u='+safeJsonUrl+';function mount(doc){doc.title='+JSON.stringify(safeTitle).replace(/</g,"\\u003c")+';doc.body.style.cssText="margin:0;height:100vh;overflow:hidden";var fr=doc.createElement("iframe");fr.src=u;fr.style.cssText="border:0;width:100%;height:100%";fr.setAttribute("allowfullscreen","");fr.allow="autoplay; fullscreen; encrypted-media";doc.body.appendChild(fr)}var w=window.open("about:blank","_blank");if(w){mount(w.document);location.replace("about:blank")}else{mount(document)}})();<\/script></body></html>';
+}
 function downloadTarget(rawUrl,label,btn){
   var url=norm(rawUrl),fname=slugName(label,url);
   var old=btn?btn.textContent:"";
   if(btn)btn.textContent="Downloading...";
   function finish(msg){if(btn){btn.textContent=msg;setTimeout(function(){btn.textContent=old},1400)}}
-  function fallback(){
-    var escUrl=url.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-    var escTitle=(label||url).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-    var wrapper='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escTitle+'</title><style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;display:block}</style></head><body><iframe src="'+escUrl+'" allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe></body></html>';
-    saveHtmlFile(wrapper,fname);
-    finish("Saved");
-  }
-  fetch(url,{mode:"cors"}).then(function(r){
-    if(!r.ok)throw 0;
-    return r.text();
-  }).then(function(html){
-    if(!html||!/<html|<!doctype/i.test(html)){fallback();return}
-    saveHtmlFile(html,fname);
-    finish("Downloaded");
-  }).catch(fallback);
+  saveHtmlFile(buildBlankLauncherHtml(url,label),fname);
+  finish("Downloaded");
 }
 
 $("bns").onclick=function(){openAny(INTERSTELLAR)};
@@ -973,4 +964,3 @@ if(embedded()||isLocalPreview())showSite();
 </script>
 </body>
 </html>
-
