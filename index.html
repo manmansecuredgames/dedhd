@@ -5,374 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>New Tab</title>
 <style>
-:root{
-  --bg:#f4f6fb;
-  --card:#ffffff;
-  --card-alt:#eef1f8;
-  --text:#1d2433;
-  --mute:#667089;
-  --acc:#3a5bd9;
-  --acc-text:#ffffff;
-  --ok:#16a34a;
-  --warn:#d97706;
-  --danger:#dc2626;
-  --line:#dde2ee;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#090b10;
-    --card:#131722;
-    --card-alt:#1b2030;
-    --text:#f3f5fa;
-    --mute:#98a2b8;
-    --acc:#6384ff;
-    --acc-text:#090b10;
-    --ok:#22c55e;
-    --warn:#f59e0b;
-    --danger:#ef4444;
-    --line:#262d40;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#090b10;
-  --card:#131722;
-  --card-alt:#1b2030;
-  --text:#f3f5fa;
-  --mute:#98a2b8;
-  --acc:#6384ff;
-  --acc-text:#090b10;
-  --ok:#22c55e;
-  --warn:#f59e0b;
-  --danger:#ef4444;
-  --line:#262d40;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding-top:56px;
-  padding-bottom:84px;
-}
-h1,h2,h3{margin:0 0 10px;letter-spacing:-.02em}
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--mute:#667089;--acc:#3a5bd9;--line:#dde2ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#141414;--text:#f5f5f5;--mute:#a3a3a3;--acc:#fff;--line:#2e2e2e}}
+:root[data-theme="dark"]{--bg:#000;--card:#141414;--text:#f5f5f5;--mute:#a3a3a3;--acc:#fff;--line:#2e2e2e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:56px;padding-bottom:84px}
+h1,h2{margin:0 0 12px;letter-spacing:-.02em}
 input,button,textarea,select{font:inherit}
-input,textarea,select{
-  padding:10px 12px;
-  color:var(--text);
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:10px;
-  min-width:0;
-}
-button{
-  padding:10px 14px;
-  border:0;
-  border-radius:10px;
-  background:var(--acc);
-  color:var(--acc-text);
-  font-weight:600;
-  cursor:pointer;
-  transition:opacity .15s,transform .08s;
-}
-button:active{transform:scale(.98)}
-button.g{
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--line);
-}
-button.danger{
-  background:var(--danger);
-  color:#fff;
-}
-button.sm{
-  padding:6px 10px;
-  font-size:.85rem;
-  border-radius:8px;
-}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:3px solid var(--acc);
-  outline-offset:2px;
-}
+input,textarea,select{padding:10px 12px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0}
+button{padding:10px 14px;border:0;border-radius:10px;background:var(--acc);color:#111;font-weight:600;cursor:pointer}
+button.g{background:var(--card);color:var(--text);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hide{display:none!important}
-
-/* Eye / Panic Button */
-#eye{
-  position:fixed;top:8px;left:50%;transform:translateX(-50%);
-  width:64px;height:36px;border-radius:50%;
-  background:#fff;border:2px solid #222;
-  z-index:99;cursor:pointer;overflow:hidden;
-  box-shadow:0 2px 10px rgba(0,0,0,.2);
-}
-#pup{
-  position:absolute;left:50%;top:50%;
-  width:16px;height:16px;margin:-8px 0 0 -8px;
-  border-radius:50%;background:#111;
-}
-
-/* Passcode Gate */
-#gate{
-  min-height:calc(100vh - 56px);
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;
-}
-#gate input{
-  width:100%;max-width:220px;text-align:center;
-  font-size:1.1rem;opacity:.65;
-}
+#eye{position:fixed;top:8px;left:50%;transform:translateX(-50%);width:64px;height:36px;border-radius:50%;background:#fff;border:2px solid #222;z-index:99;cursor:pointer;overflow:hidden}
+#pup{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#111}
+#gate{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate input{width:100%;max-width:220px;text-align:center;font-size:1.1rem;opacity:.6}
 #gate input:focus{opacity:1}
-
-/* Top Navigation */
-nav{
-  display:flex;gap:8px;padding:0 16px 12px;
-  flex-wrap:wrap;justify-content:center;
-}
-nav button{
-  background:var(--card);color:var(--text);
-  border:1px solid var(--line);
-}
-nav button.on{
-  background:var(--acc);color:var(--acc-text);
-  border-color:var(--acc);
-}
-
-/* Pages & Cards */
-.pg{max-width:860px;margin:0 auto;padding:8px 16px 40px}
-.card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:16px;margin-bottom:12px;
-}
+nav{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap;justify-content:center}
+nav button{background:var(--card);color:var(--text);border:1px solid var(--line)}
+nav button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.pg{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
 .pick-card{cursor:pointer;transition:border-color .15s}
 .pick-card:hover{border-color:var(--acc)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row input,.row select{flex:1 1 150px}
-.note{color:var(--mute);font-size:.9rem}
-
-/* Game Library Stats & Badges */
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-  gap:8px;
-  margin-bottom:12px;
-}
-.stat-box{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px 12px;
-  text-align:center;
-}
-.stat-box b{display:block;font-size:1.3rem;color:var(--acc)}
-.stat-box span{font-size:.8rem;color:var(--mute)}
-
-.badge{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:2px 8px;border-radius:999px;
-  font-size:.75rem;font-weight:700;
-  background:var(--card-alt);color:var(--text);
-  border:1px solid var(--line);
-}
-.badge.playing{border-color:var(--acc);color:var(--acc)}
-.badge.completed{border-color:var(--ok);color:var(--ok)}
-.badge.backlog{border-color:var(--warn);color:var(--warn)}
-.badge.wishlist{color:var(--mute)}
-
-.save-box{
-  margin-top:8px;padding:8px 10px;
-  background:var(--card-alt);
-  border:1px dashed var(--line);
-  border-radius:10px;
-  font-size:.85rem;
-}
-.save-box code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  word-break:break-all;
-  color:var(--text);
-}
-
-/* Inline Game Player Modal */
-#gplayer-wrap{
-  position:fixed;inset:0;z-index:110;
-  background:rgba(0,0,0,.82);
-  display:flex;flex-direction:column;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-#gplayer-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;flex-wrap:wrap;
-  padding:10px 14px;
-  background:var(--card);
-  border-bottom:1px solid var(--line);
-}
-#gplayer-frame{
-  flex:1;width:100%;border:0;background:#000;
-}
-#gplayer-savebar{
-  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
-  padding:8px 14px;
-  background:var(--card);
-  border-top:1px solid var(--line);
-}
-
-/* Brave Search Proxy Browser */
-.browser-shell{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-}
-.browser-toolbar{
-  display:flex;gap:6px;flex-wrap:wrap;align-items:center;
-  padding:10px;
-  background:var(--card-alt);
-  border-bottom:1px solid var(--line);
-}
-.browser-url{
-  flex:1 1 220px;
-  background:var(--card);
-}
-.browser-banner{
-  padding:8px 12px;
-  background:var(--card-alt);
-  border-bottom:1px solid var(--line);
-  font-size:.85rem;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-}
-#proxy-frame{
-  width:100%;
-  height:62vh;
-  min-height:360px;
-  border:0;
-  background:#fff;
-}
-.browser-shell.full{
-  position:fixed;inset:0;z-index:105;border-radius:0;
-  padding-top:48px;
-}
-.browser-shell.full #proxy-frame{
-  height:calc(100vh - 110px);
-}
-.sj-panel{
-  background:var(--card-alt);
-  border-bottom:1px solid var(--line);
-  padding:10px 12px;
-}
-.sj-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:8px;
-}
-.sj-dot{
-  display:inline-block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--warn);
-  margin-right:6px;
-}
-.sj-dot.ok{background:var(--ok)}
-.sj-dot.err{background:var(--danger)}
-.code-block{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px 12px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:.82rem;
-  white-space:pre-wrap;
-  overflow-x:auto;
-  margin:8px 0 0;
-}
-
-/* Chat, Music, Watch, Media, Settings */
-.msgs{height:48vh;overflow-y:auto;margin-bottom:10px}
+.row input,.row select{flex:1 1 140px}
+.msgs{height:50vh;overflow-y:auto;margin-bottom:10px}
 .m{margin-bottom:8px}.m b{color:var(--acc)}
-.b{
-  display:inline-block;max-width:85%;padding:8px 12px;
-  border-radius:12px;background:var(--card);
-  border:1px solid var(--line);white-space:pre-wrap;text-align:left;
-}
+.b{display:inline-block;max-width:85%;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;text-align:left}
+.note{color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;background:var(--bg);border:1px solid var(--line);color:var(--mute);margin-left:6px}
+.prog-box{margin-top:8px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+#mk{background:#fff;color:#222;font-family:Georgia,"Times New Roman",serif;min-height:100vh;padding-top:56px;position:absolute;top:0;left:0;right:0}
+#mk header{background:#c8102e;color:#fff;padding:14px 20px;font:700 1.4rem Arial,sans-serif}
+#mk .w{max-width:760px;margin:0 auto;padding:16px}
+#mk .r{border-bottom:1px solid #ddd;padding:16px 0}
+#mk .r h3{margin:0;font:700 1.15rem Arial,sans-serif;color:#0073bb}
+#mk .st{color:#e00707;letter-spacing:2px}
+#mk p{margin:6px 0 0}#mk small{color:#666;font-family:Arial,sans-serif}
+#toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:#111;padding:10px 18px;border-radius:999px;font-weight:700;z-index:98;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .av{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--line)}
 .ban{height:90px;border-radius:10px;background:var(--line) center/cover}
 .pl iframe,.pl video{width:100%;border:0;border-radius:12px;aspect-ratio:16/9;background:#000}
 .pl audio{width:100%}
-
-.sr{display:flex;gap:12px;align-items:center}
-.sr img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--line);flex:none}
-.sr .t{min-width:0;flex:1}
-.sr .t b,.sr .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sr audio{width:100%;margin-top:6px}
-
-.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
-.tb button{
-  display:flex;gap:8px;align-items:center;justify-content:center;
-  background:var(--card);color:var(--text);border:1px solid var(--line);min-height:46px;
-}
-.tb button.active-preset{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.tb button img{width:18px;height:18px;object-fit:contain;border-radius:4px;flex:none}
-.tab-prev{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.tab-prev img{width:24px;height:24px;object-fit:contain;border-radius:4px;background:var(--card);border:1px solid var(--line)}
-
-.ctrl-list{list-style:none;padding:0;margin:0}
-.ctrl-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.ctrl-list li:last-child{border-bottom:0}
-.kbd{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
-
+#bn{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--acc);color:#111;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+#bn button{padding:7px 12px;background:#111;color:#fff;border-radius:8px;font-weight:600}
 details.ab{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
 details.ab summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
 details.ab summary::-webkit-details-marker{display:none}
 details.ab summary::after{content:"+";font-size:1.3rem;color:var(--acc);line-height:1}
 details.ab[open] summary::after{content:"\2212"}
 details.ab .abc{padding:0 16px 14px;border-top:1px solid var(--line)}
-details.ab h3{margin:14px 0 6px;font-size:1rem}
-details.ab ul{margin:0;padding-left:20px}
-
-/* Bottom Bar & Quick Search FAB */
-#bn{
-  position:fixed;left:0;right:0;bottom:0;z-index:90;
-  background:var(--acc);color:var(--acc-text);
-  display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;
-  font-weight:700;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 -4px 14px rgba(0,0,0,.25);
-}
-#bn button{padding:7px 12px;background:#111;color:#fff;border-radius:8px;font-weight:600}
-
-#qfab{
-  position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));
-  width:48px;height:48px;border-radius:50%;
-  background:var(--acc);color:var(--acc-text);
-  border:2px solid var(--card);box-shadow:0 6px 18px rgba(0,0,0,.3);
-  z-index:96;display:flex;align-items:center;justify-content:center;
-  font-size:1.15rem;padding:0;
-}
-#qpop{
-  position:fixed;right:16px;bottom:calc(130px + env(safe-area-inset-bottom,0px));
-  width:min(390px,calc(100vw - 32px));max-height:72vh;
-  background:var(--card);color:var(--text);
-  border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 12px 32px rgba(0,0,0,.35);
-  z-index:97;display:flex;flex-direction:column;overflow:hidden;
-}
+.sr{display:flex;gap:12px;align-items:center}
+.sr img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--line);flex:none}
+.sr .t{min-width:0;flex:1}
+.sr .t b,.sr .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr audio{width:100%;margin-top:6px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.tb button{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--card);color:var(--text);border:1px solid var(--line);min-height:46px}
+.tb button img{width:18px;height:18px;object-fit:contain;border-radius:4px;flex:none}
+.tab-prev{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tab-prev img{width:24px;height:24px;object-fit:contain;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+.ctrl-list{list-style:none;padding:0;margin:0}
+.ctrl-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.ctrl-list li:last-child{border-bottom:0}
+.kbd{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+#qfab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--acc);color:#111;border:2px solid var(--card);box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:96;display:flex;align-items:center;justify-content:center;font-size:1.15rem;padding:0}
+#qpop{position:fixed;right:16px;bottom:calc(130px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));max-height:70vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:97;display:flex;flex-direction:column;overflow:hidden}
 #qpop-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 #qpop-bd{padding:10px 12px;overflow-y:auto}
 #qpop-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .qitem{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
 .qitem:hover{border-color:var(--acc)}
-
-#toast{
-  position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));
-  transform:translateX(-50%);background:var(--acc);color:var(--acc-text);
-  padding:10px 18px;border-radius:999px;font-weight:700;z-index:98;
-  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);
-}
-
-/* Media Window */
 #media{max-width:1000px}
 #mwin{position:relative;width:100%;height:70vh;min-width:240px;min-height:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;z-index:5}
 #mbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
@@ -381,12 +86,14 @@ details.ab ul{margin:0;padding-left:20px}
 #mfr{flex:1;width:100%;border:0;background:#fff;min-height:0}
 #mwin.busy #mfr{pointer-events:none}
 #mrs{position:absolute;right:0;bottom:0;width:28px;height:28px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--acc) 50%)}
-#mwin.full{position:fixed;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0;z-index:95;padding-top:calc(48px + env(safe-area-inset-top,0px))}
+#mwin.full{position:fixed;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0;z-index:95;padding-top:calc(48px + env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 #mwin.full #mrs,#mwin:fullscreen #mrs{display:none}
+#mwin:fullscreen{width:100%!important;height:100%!important;transform:none!important;border-radius:0}
+.px-frame{width:100%;height:62vh;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
 </style>
 </head>
 <body>
-<div id="eye" role="button" aria-label="Quick Exit"><div id="pup"></div></div>
+<div id="eye" role="button" aria-label="Toggle view"><div id="pup"></div></div>
 
 <div id="gate"><input id="f" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Input" autofocus></div>
 
@@ -394,7 +101,7 @@ details.ab ul{margin:0;padding-left:20px}
   <nav id="nav">
     <button data-p="home" class="on">Home</button>
     <button data-p="games">Games</button>
-    <button data-p="proxy">Brave Proxy</button>
+    <button data-p="proxy">Brave Search</button>
     <button data-p="links">Links</button>
     <button data-p="chat">Chat</button>
     <button data-p="music">Music</button>
@@ -403,178 +110,78 @@ details.ab ul{margin:0;padding-left:20px}
     <button data-p="settings">Settings</button>
   </nav>
 
-  <!-- HOME -->
   <section id="home" class="pg">
     <h1>Home</h1>
-    <p class="note">Manage your Game Library &amp; save progress, browse privately with the Brave Search Proxy, or customize your tab disguise.</p>
-    <div class="row" style="margin-top:12px">
-      <button onclick="go('games')">Open Game Library</button>
-      <button class="g" onclick="go('proxy')">Open Brave Proxy</button>
-      <button class="g" onclick="go('settings')">Tab Cloaker &amp; Settings</button>
-    </div>
+    <p class="note">Use the navigation bar above, the search icon, or the browser bar below.</p>
     <details class="ab" open>
-      <summary>Features &amp; Shortcuts</summary>
+      <summary>All about this page + updates</summary>
       <div class="abc">
-        <h3>Game Library &amp; Progress Saver</h3>
+        <h3>What's in this build</h3>
         <ul>
-          <li>Add custom games with custom URLs, categories, completion status (<b>Playing</b>, <b>Completed</b>, <b>Backlog</b>, <b>Wishlist</b>), and <b>Progress / Save Code</b> notes.</li>
-          <li>Built-in <b>Inline Player</b> lets you play games directly in the portal and update your level/save string without leaving the screen.</li>
-          <li>Full <b>JSON Export &amp; Import</b> lets you back up and restore your entire game library and save progress anytime.</li>
-        </ul>
-        <h3>Brave Search Proxy Browser</h3>
-        <ul>
-          <li>Type any query into the <b>Brave Proxy</b> bar to search via <code>search.brave.com</code>, or enter any website URL to load it in the embedded frame.</li>
-          <li>Includes <b>Direct Frame</b> and <b>Reader/Proxy Gateway</b> modes, plus 1-click <b>Open in about:blank</b> cloaking.</li>
+          <li><b>Games:</b> Add custom games, track status (Playing, Completed, Backlog), and save your level, stage, or save code in your browser with JSON backup/restore.</li>
+          <li><b>Brave Search:</b> Search directly on Brave Search or open URLs via your configured proxy gateway / <code>about:blank</code> launcher.</li>
+          <li><b>Links, Chat, Music, Watch, Media, Settings:</b> Keeps your saved links, chat room/DMs, iTunes previews, media embedder, movable doc window, and tab cloaker.</li>
         </ul>
       </div>
     </details>
   </section>
 
-  <!-- GAMES LIBRARY & PROGRESS TRACKER -->
   <section id="games" class="pg hide">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px">
-      <h1 style="margin:0">Game Library</h1>
-      <div class="row">
-        <button type="button" class="g sm" id="g-export">Export Backup (.json)</button>
-        <button type="button" class="g sm" id="g-import-btn">Import Backup</button>
-        <input type="file" id="g-import-file" accept=".json,application/json" class="hide">
-      </div>
-    </div>
-
-    <!-- Stats Bar -->
-    <div class="stats-grid" id="g-stats"></div>
-
-    <!-- Add / Edit Game Form -->
+    <h1>Games &amp; Progress</h1>
     <div class="card">
-      <h3 id="g-form-title" style="font-size:1rem">Add Game &amp; Progress</h3>
       <div class="row">
-        <input id="gn" placeholder="Game Name (e.g., Monkey Mart)">
-        <input id="gl" placeholder="Game URL (https://...)" inputmode="url">
+        <input id="gn" placeholder="Game name">
+        <input id="gl" placeholder="Game link or URL" inputmode="url">
       </div>
       <div class="row" style="margin-top:8px">
-        <input id="gt" list="gd" placeholder="Category (e.g., Action, Sandbox)">
+        <input id="gt" list="gd" placeholder="Category (optional)">
         <datalist id="gd"></datalist>
         <select id="gst" aria-label="Game status">
-          <option value="Playing">Status: Playing</option>
-          <option value="Backlog">Status: Backlog</option>
-          <option value="Completed">Status: Completed</option>
-          <option value="Wishlist">Status: Wishlist</option>
+          <option value="Playing">Playing</option>
+          <option value="Backlog">Backlog</option>
+          <option value="Completed">Completed</option>
         </select>
       </div>
       <div class="row" style="margin-top:8px">
-        <input id="gprog" placeholder="Progress / Level / Save Code (auto-saved)">
+        <input id="gpr" placeholder="Saved progress (level, score, save code, notes)">
       </div>
-      <div class="row" style="margin-top:10px">
-        <button id="gs">Save to Library</button>
-        <button type="button" id="gp" class="g">Paste URL</button>
-        <button type="button" id="gc" class="g hide">Cancel Edit</button>
+      <div class="row" style="margin-top:8px">
+        <button id="gs">Add game</button>
+        <button id="gp" class="g">Paste link</button>
+        <button id="gc" class="g hide">Cancel</button>
+        <button id="gexp" class="g">Export saves</button>
+        <button id="gimp" class="g">Import saves</button>
+        <input id="gfile" type="file" accept="application/json" class="hide">
       </div>
     </div>
-
-    <!-- Search & Status Filters -->
-    <div class="row" style="margin-bottom:8px">
-      <input id="gq" type="search" placeholder="Search games, categories, or save notes..." autocomplete="off">
-      <select id="gstatus-filter" style="flex:0 1 180px" aria-label="Filter by status">
-        <option value="ALL">All Statuses</option>
-        <option value="FAV">Favorites Only</option>
-        <option value="Playing">Playing</option>
-        <option value="Completed">Completed</option>
-        <option value="Backlog">Backlog</option>
-        <option value="Wishlist">Wishlist</option>
-      </select>
+    <div class="row" style="margin-bottom:10px">
+      <input id="gq" type="search" placeholder="Search games or saved progress" autocomplete="off" aria-label="Search games">
     </div>
-    <div class="row" id="gf" style="margin-bottom:12px"></div>
-
-    <!-- Game Cards Container -->
+    <div class="row" id="gf" style="margin-bottom:10px"></div>
     <div id="gx"></div>
   </section>
 
-  <!-- BRAVE SEARCH PROXY & BROWSER -->
   <section id="proxy" class="pg hide">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <h1>Brave Search &amp; Web Gateway</h1>
+    <div class="card">
       <div class="row">
-        <h1 style="margin:0">Scramjet + Brave Proxy</h1>
-        <span class="badge" id="sj-pill"><span class="sj-dot" id="sj-dot"></span><span id="sj-pill-text">Initializing Scramjet 2.x...</span></span>
+        <input id="pq" type="search" placeholder="Search Brave or enter a website URL..." autocomplete="off" aria-label="Search Brave or enter URL">
+        <button id="pgo">Search Brave</button>
+        <button id="pab" class="g">Open about:blank</button>
+        <button id="pnew" class="g">New tab</button>
       </div>
-      <div class="row">
-        <button type="button" class="sm" id="px-mode-scramjet">Scramjet 2.x (E2E)</button>
-        <button type="button" class="g sm" id="px-mode-direct">Direct Frame</button>
-        <button type="button" class="g sm" id="px-mode-reader">Reader Fallback</button>
-        <button type="button" class="g sm" id="sj-toggle-cfg">Wisp &amp; Transport</button>
+      <div class="row" style="margin-top:8px">
+        <input id="pbase" placeholder="Optional proxy prefix (e.g. https://your-proxy.example/go?url=)" inputmode="url" aria-label="Proxy prefix URL">
+        <button id="psave" class="g">Save proxy</button>
+        <button id="pclear" class="g">Clear proxy</button>
       </div>
+      <p class="note" id="pstatus" style="margin-bottom:0">
+        Searches use <code>https://search.brave.com/search?q=...</code>. Many sites block embedding inside iframes—use <b>Open about:blank</b> or <b>New tab</b> if the preview frame stays blank.
+      </p>
     </div>
-
-    <div class="browser-shell" id="proxy-shell">
-      <!-- Scramjet 2.x / Wisp / Epoxy / Libcurl Config Drawer -->
-      <div class="sj-panel" id="sj-cfg-panel">
-        <div class="sj-grid">
-          <div>
-            <label class="note" for="sj-wisp-url" style="display:block;margin-bottom:4px"><b>Wisp WebSocket Server</b></label>
-            <input id="sj-wisp-url" type="url" value="wss://wisp.mercurywork.shop/" placeholder="wss://your-server.com/wisp/" style="width:100%">
-          </div>
-          <div>
-            <label class="note" for="sj-transport" style="display:block;margin-bottom:4px"><b>E2E Transport (ProxyTransports)</b></label>
-            <select id="sj-transport" style="width:100%">
-              <option value="epoxy">Epoxy-TLS (Rust/WASM E2E Encrypted)</option>
-              <option value="libcurl">Libcurl-Transport (WASM TLS over Wisp)</option>
-            </select>
-          </div>
-          <div>
-            <label class="note" for="sj-prefix" style="display:block;margin-bottom:4px"><b>Scramjet Bundle / SW Prefix</b></label>
-            <input id="sj-prefix" type="text" value="/scram/" placeholder="/scram/" style="width:100%">
-          </div>
-        </div>
-        <div class="row" style="margin-top:8px;justify-content:space-between">
-          <div class="row">
-            <button type="button" class="sm" id="sj-apply-cfg">Connect &amp; Apply Transport</button>
-            <button type="button" class="g sm" id="sj-test-wisp">Test Wisp Socket</button>
-          </div>
-          <span class="note" id="sj-cfg-status">Checking Service Worker &amp; Wisp endpoint...</span>
-        </div>
-      </div>
-
-      <div class="browser-toolbar">
-        <button type="button" class="g sm" id="px-back" title="Back">&#8592;</button>
-        <button type="button" class="g sm" id="px-fwd" title="Forward">&#8594;</button>
-        <button type="button" class="g sm" id="px-reload" title="Reload">&#8635;</button>
-        <button type="button" class="g sm" id="px-home" title="Brave Search Home">Brave</button>
-        <input id="px-input" class="browser-url" type="search" placeholder="Search Brave privately or enter any URL (e.g., discord.com, wikipedia.org)..." autocomplete="off" autocapitalize="off">
-        <button type="button" id="px-go">Search</button>
-        <button type="button" class="g sm" id="px-blank">about:blank</button>
-        <button type="button" class="g sm" id="px-full">Fullscreen</button>
-      </div>
-      <div class="browser-banner">
-        <span id="px-status" class="note">Ready &bull; Searches route through Brave Search (<code>search.brave.com</code>).</span>
-        <div class="row">
-          <button type="button" class="g sm" id="px-save-link">+ Save URL to Links</button>
-          <button type="button" class="g sm" id="px-open-tab">Open New Tab</button>
-        </div>
-      </div>
-      <iframe id="proxy-frame" title="Scramjet Brave Search Proxy Viewport" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer"></iframe>
-    </div>
-
-    <details class="ab" style="margin-top:12px">
-      <summary>Self-Host Scramjet 2.x Setup Guide (Full Service Worker E2E Interception)</summary>
-      <div class="abc">
-        <p class="note" style="margin-top:10px">
-          Browser security restricts Service Workers (<code>navigator.serviceWorker</code>) from registering on <code>file://</code> or standalone <code>about:blank</code> blobs without static files. When you drop this HTML file into a static host alongside Scramjet's bundle and a Wisp server, it automatically switches from <b>Single-File Fallback</b> to full <b>Scramjet 2.x + Epoxy E2E</b> interception:
-        </p>
-        <pre class="code-block">public/
-├── index.html                  # This file
-├── scram/
-│   ├── scramjet.all.js         # @mercuryworkshop/scramjet runtime bundle
-│   ├── scramjet.wasm.wasm      # Scramjet 2.x WASM URL/HTML rewriter
-│   └── sw.js                   # Scramjet Service Worker (intercepts /scram/service/*)
-└── epoxy/
-    └── index.mjs               # @mercuryworkshop/proxy-transports (Epoxy or Libcurl WASM)
-
-# Quick Node.js Wisp + Static Server (wisp-server-node):
-npm install @mercuryworkshop/scramjet @mercuryworkshop/proxy-transports @mercuryworkshop/wisp-js</pre>
-      </div>
-    </details>
+    <iframe id="pframe" class="px-frame" title="Search and web preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
   </section>
 
-  <!-- LINKS -->
   <section id="links" class="pg hide">
     <h1>Links</h1>
     <div class="card">
@@ -582,12 +189,11 @@ npm install @mercuryworkshop/scramjet @mercuryworkshop/proxy-transports @mercury
       <div class="row" style="margin-top:8px"><input id="kt" list="kd" placeholder="Category (optional)"><datalist id="kd"></datalist></div>
       <div class="row" style="margin-top:8px"><button id="ks">Add link</button><button id="kp" class="g">Paste</button><button id="kc" class="g hide">Cancel</button></div>
     </div>
-    <div class="row" style="margin-bottom:10px"><input id="kq" type="search" placeholder="Search links" autocomplete="off"></div>
+    <div class="row" style="margin-bottom:10px"><input id="kq" type="search" placeholder="Search links" autocomplete="off" aria-label="Search links"></div>
     <div class="row" id="kf" style="margin-bottom:10px"></div>
     <div id="kx"></div>
   </section>
 
-  <!-- CHAT -->
   <section id="chat" class="pg hide">
     <h1>Chat</h1>
     <div id="lg" class="card">
@@ -623,22 +229,19 @@ npm install @mercuryworkshop/scramjet @mercuryworkshop/proxy-transports @mercury
     </div>
   </section>
 
-  <!-- MUSIC -->
   <section id="music" class="pg hide">
     <h1>Music</h1>
-    <div class="row"><input id="mq" type="search" placeholder="Search any song or artist" autocomplete="off"><button id="mgo">Search</button></div>
+    <div class="row"><input id="mq" type="search" placeholder="Search any song or artist" autocomplete="off" aria-label="Search music"><button id="mgo">Search</button></div>
     <div id="mr" style="margin-top:12px"></div>
     <p class="note">Plays free 30-second previews from Apple Music.</p>
   </section>
 
-  <!-- WATCH -->
   <section id="watch" class="pg hide">
     <h1>Watch</h1>
-    <div class="row"><input id="vi" placeholder="Paste a YouTube, Vimeo, SoundCloud, Spotify, or MP4 link" inputmode="url" autocapitalize="off"><button id="vg">Play</button><button id="vs" class="g">Search YouTube</button></div>
+    <div class="row"><input id="vi" placeholder="Paste a YouTube or Vimeo link, or a video file link" inputmode="url" autocapitalize="off"><button id="vg">Play</button><button id="vs" class="g">Search YouTube</button></div>
     <div class="pl" id="vp" style="margin-top:12px"></div>
   </section>
 
-  <!-- MEDIA -->
   <section id="media" class="pg hide">
     <h1>Media</h1>
     <div id="mwin">
@@ -648,16 +251,14 @@ npm install @mercuryworkshop/scramjet @mercuryworkshop/proxy-transports @mercury
     </div>
   </section>
 
-  <!-- SETTINGS -->
   <section id="settings" class="pg hide">
     <h1>Settings</h1>
     <div class="card" id="tab">
-      <h2>Tab Cloaker &amp; Disguiser</h2>
-      <p class="note" style="margin-top:0">Pick a preset or enter a custom title and favicon. Syncs across all opened about:blank windows.</p>
+      <h2>Tab Options</h2>
       <div class="tab-prev" style="margin-bottom:12px">
         <img id="tabPrevImg" alt="">
         <div>
-          <b id="tabPrevTitle">New Tab</b>
+          <b id="tabPrevTitle">E</b>
           <div class="note" id="tabStatus">Saved automatically for this browser.</div>
         </div>
       </div>
@@ -670,749 +271,257 @@ npm install @mercuryworkshop/scramjet @mercuryworkshop/proxy-transports @mercury
         <button type="button" class="g" id="tabClearImg">Remove image</button>
         <button type="button" class="g" id="tabResetBtn">Reset</button>
       </div>
-      <p class="note" style="margin:12px 0 8px">Quick presets:</p>
-      <div class="tb" id="tbb"></div>
+      <div class="tb" id="tbb" style="margin-top:12px"></div>
     </div>
 
-    <div class="card" id="controls">
-      <h2>Keyboard Shortcuts</h2>
+    <div class="card">
+      <h2>Controls</h2>
       <ul class="ctrl-list">
-        <li><span><span class="kbd">1</span> or <span class="kbd">1111</span> in gate</span><span>Open site in about:blank &amp; redirect to cmsk12.org</span></li>
-        <li><span><span class="kbd">2</span> in gate</span><span>Inject full site HTML into about:blank &amp; redirect to cmsk12.org</span></li>
-        <li><span><span class="kbd">3</span> key</span><span>Close current window / tab</span></li>
-        <li><span><span class="kbd">4</span> key</span><span>Open a new synced tab</span></li>
-        <li><span><span class="kbd">5</span> key or Top Eye</span><span>Instant panic exit to ClassLink</span></li>
+        <li><span><span class="kbd">1</span> in gate</span><span>Open site in about:blank &amp; go to cmsk12.org</span></li>
+        <li><span><span class="kbd">2</span> in gate</span><span>Inject HTML into about:blank &amp; go to cmsk12.org</span></li>
+        <li><span><span class="kbd">3</span> key</span><span>Close window / tab</span></li>
+        <li><span><span class="kbd">4</span> key</span><span>Open a new tab</span></li>
+        <li><span><span class="kbd">5</span> key (unlocked)</span><span>Quick leave to ClassLink</span></li>
       </ul>
     </div>
 
-    <div class="card" id="vault">
+    <div class="card">
       <h2>Vault</h2>
-      <p class="note" style="margin-top:0">Download a standalone copy of this website HTML.</p>
       <div class="row"><button id="vdl">Download website HTML</button></div>
       <p class="note" id="vst"></p>
     </div>
   </section>
 
-  <!-- QUICK SEARCH FAB & POPUP -->
-  <button type="button" id="qfab" aria-label="Quick search" title="Quick Brave Search &amp; Launcher">&#128269;</button>
+  <button type="button" id="qfab" aria-label="Quick search" title="Search &amp; about:blank">&#128269;</button>
   <div id="qpop" class="hide" role="dialog" aria-label="Quick Search">
     <div id="qpop-hd">
-      <b>Quick Search &amp; Launcher</b>
-      <button type="button" class="g sm" id="qpop-close">Close</button>
+      <b>Quick Search</b>
+      <button type="button" class="g" id="qpop-close" style="padding:4px 9px;font-size:.82rem">Close</button>
     </div>
     <div id="qpop-bd">
       <div class="row">
-        <input id="qpop-in" type="search" placeholder="Search games, links, or Brave..." autocomplete="off">
-        <button type="button" class="sm" id="qpop-brave">Brave</button>
-        <button type="button" class="g sm" id="qpop-go">about:blank</button>
+        <input id="qpop-in" type="search" placeholder="Search Brave or paste link..." autocomplete="off" aria-label="Quick search input">
+        <button type="button" id="qpop-go">Brave</button>
       </div>
       <div id="qpop-list"></div>
     </div>
   </div>
 
-  <div id="bn"><span>Brave Search Proxy &amp; Game Library</span><button type="button" id="bns">Open Brave Proxy</button></div>
+  <div id="bn"><span>we made a browser</span><button type="button" id="bns">interstellar</button></div>
 </div>
 
-<!-- INLINE GAME PLAYER MODAL -->
-<div id="gplayer-wrap" class="hide" role="dialog" aria-label="Game Player">
-  <div id="gplayer-bar">
-    <div class="row">
-      <b id="gp-title">Playing Game</b>
-      <span class="badge playing" id="gp-status-badge">Playing</span>
-    </div>
-    <div class="row">
-      <button type="button" class="g sm" id="gp-blank">Open in about:blank</button>
-      <button type="button" class="g sm" id="gp-full">Fullscreen</button>
-      <button type="button" class="danger sm" id="gp-close">Close Player</button>
-    </div>
-  </div>
-  <iframe id="gplayer-frame" title="Game Viewport" allow="autoplay; fullscreen; encrypted-media; gamepad" allowfullscreen></iframe>
-  <div id="gplayer-savebar">
-    <b style="font-size:.85rem">Quick Progress / Save Code:</b>
-    <input id="gp-progress-input" placeholder="Type level, score, or paste save string..." style="flex:1 1 240px;padding:6px 10px">
-    <select id="gp-status-select" style="padding:6px 10px">
-      <option value="Playing">Playing</option>
-      <option value="Completed">Completed</option>
-      <option value="Backlog">Backlog</option>
-      <option value="Wishlist">Wishlist</option>
-    </select>
-    <button type="button" class="sm" id="gp-save-btn">Save Progress</button>
-  </div>
+<div id="mk" class="hide">
+  <header>FreshFare Market Reviews</header>
+  <div class="w" id="mkl"></div>
 </div>
 
 <div id="toast" class="hide"></div>
 
 <script>
-/* =====================================================
-   2. SCRAMJET 2.X + WISP + EPOXY/LIBCURL + BRAVE PROXY
-   ===================================================== */
-var proxyHistory = [];
-var proxyHistIdx = -1;
-var proxyMode = "scramjet"; // "scramjet", "direct", or "reader"
-var currentProxyUrl = "https://search.brave.com/";
+var GAMES = `
+# Category | Name | Link
+Arcade | Monkey Mart | https://funnyshooter.bitbucket.io/go/class-829.html
+Sandbox | Eaglercraft | https://play.mc.js.cool/1.12beta/
+Arcade | Basketball | https://databallr.com/iso/v3
+Retro | Vice City | https://joncodeofficial.github.io/gta-vice-city-was
+`;
 
-var sjState = {
-  ready: false,
-  controller: null,
-  wispUrl: (ls("sj_cfg") && ls("sj_cfg").wispUrl) || "wss://wisp.mercurywork.shop/",
-  transport: (ls("sj_cfg") && ls("sj_cfg").transport) || "epoxy",
-  prefix: (ls("sj_cfg") && ls("sj_cfg").prefix) || "/scram/",
-  wispConnected: false
-};
+var LINKS = `
+# Category | Name | Link
+Search | Brave Search | https://search.brave.com/
+School | Canvas LMS | https://storage.googleapis.com/canvas-lms/index.html
+School | ClassLink | https://myapps.classlink.com/home
+`;
 
-function updateScramjetBadge(stateClass, pillText, detailText){
-  var dot = $("sj-dot");
-  if (dot) {
-    dot.className = "sj-dot" + (stateClass ? " " + stateClass : "");
+var CODE="1111";
+var SELF=location.href.split("#")[0];
+var AFTER="https://www.cmsk12.org/";
+var CL="https://myapps.classlink.com/home";
+var INTERSTELLAR="https://interstellar-six-pi-38.vercel.app";
+var $=function(i){return document.getElementById(i)};
+var unlocked=false;
+
+function ls(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function svgIcon(svg){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'+svg+"</svg>")}
+var DEFAULT_ICON=svgIcon('<rect width="32" height="32" rx="6" fill="#3a5bd9"/><text x="16" y="23" font-size="20" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700">E</text>');
+var TABS=[["E",DEFAULT_ICON,"Reset (E)"]];
+
+function getSavedTab(){
+  var saved=ls("custom_tab");
+  if(saved&&(saved.title||saved.icon)){
+    return {title:(saved.title&&String(saved.title).trim())||"E",icon:saved.icon||DEFAULT_ICON};
   }
-  if ($("sj-pill-text") && pillText) $("sj-pill-text").textContent = pillText;
-  if ($("sj-cfg-status") && detailText) $("sj-cfg-status").textContent = detailText;
+  return {title:"E",icon:DEFAULT_ICON};
 }
-
-function testWispConnection(wispUrl, cb){
-  var url = (wispUrl || "").trim();
-  if (!/^wss?:\/\//i.test(url)) {
-    sjState.wispConnected = false;
-    updateScramjetBadge("err", "Invalid Wisp URL", "Wisp URL must start with wss:// or ws://");
-    if (cb) cb(false);
-    return;
-  }
-  updateScramjetBadge("", "Testing Wisp...", "Connecting to " + url + " ...");
-  var settled = false;
-  var ws;
-  var timer = setTimeout(function(){
-    if (settled) return;
-    settled = true;
-    try { if (ws) ws.close(); } catch (e) {}
-    sjState.wispConnected = false;
-    if (sjState.ready) {
-      updateScramjetBadge("ok", "Scramjet 2.x Ready", "SW active; Wisp handshake timed out (check endpoint).");
-    } else {
-      updateScramjetBadge("", "Single-File Fallback Active", "Host with Scramjet bundle for full SW interception.");
+function applyTabToDoc(d,title,icon){
+  if(!d)return;
+  try{
+    if(title)d.title=title;
+    if(icon){
+      var l=d.querySelector("link[rel~='icon']");
+      if(!l){l=d.createElement("link");l.rel="icon";(d.head||d.documentElement).appendChild(l)}
+      l.href=icon;
     }
-    if (cb) cb(false);
-  }, 4000);
-
-  try {
-    ws = new WebSocket(url);
-    ws.binaryType = "arraybuffer";
-    ws.onopen = function(){
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      sjState.wispConnected = true;
-      try { ws.close(); } catch (e) {}
-      if (sjState.ready) {
-        updateScramjetBadge("ok", "Scramjet 2.x + E2E Ready", "Connected to Wisp (" + sjState.transport.toUpperCase() + " TLS-in-WASM).");
-      } else {
-        updateScramjetBadge("ok", "Wisp Online (Fallback SW)", "Wisp reachable! Host with /scram/sw.js to enable full SW rewriting.");
-      }
-      if (cb) cb(true);
-    };
-    ws.onerror = function(){
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      sjState.wispConnected = false;
-      if (sjState.ready) {
-        updateScramjetBadge("err", "Scramjet SW Ready (Wisp Offline)", "SW active, but Wisp socket failed to connect.");
-      } else {
-        updateScramjetBadge("", "Single-File Fallback Active", "Host with Scramjet bundle for full SW interception.");
-      }
-      if (cb) cb(false);
-    };
-  } catch (err) {
-    clearTimeout(timer);
-    sjState.wispConnected = false;
-    updateScramjetBadge("", "Single-File Fallback Active", "Host with Scramjet bundle for full SW interception.");
-    if (cb) cb(false);
+  }catch(e){}
+}
+function setTab(title,icon){
+  var st={title:(title&&String(title).trim())||"E",icon:icon||DEFAULT_ICON};
+  ls("custom_tab",st);
+  applyTabToDoc(document,st.title,st.icon);
+  syncTabControls();
+}
+function openBlank(url){
+  var st=getSavedTab();
+  var w=window.open("about:blank","_blank");
+  if(!w)return false;
+  applyTabToDoc(w.document,st.title,st.icon);
+  w.document.body.style.cssText="margin:0;height:100vh;overflow:hidden;background:#000";
+  var fr=w.document.createElement("iframe");
+  fr.src=url;
+  fr.style.cssText="border:0;width:100%;height:100%";
+  fr.setAttribute("allowfullscreen","");
+  w.document.body.appendChild(fr);
+  return true;
+}
+function norm(u){
+  u=(u||"").trim();
+  if(!u)return "";
+  if(/^(https?:|about:|data:|blob:)/i.test(u))return u;
+  return "https://"+u;
+}
+function isLikelyUrl(str){
+  var s=(str||"").trim();
+  if(!s||/\s/.test(s))return false;
+  return /^(https?:\/\/|www\.)/i.test(s)||/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#:]|$)/i.test(s);
+}
+function buildBraveOrTargetUrl(input,prefixOverride){
+  var raw=(input||"").trim();
+  if(!raw)return "";
+  var target=isLikelyUrl(raw)?norm(raw):"https://search.brave.com/search?q="+encodeURIComponent(raw);
+  var prefix=(prefixOverride!==undefined?prefixOverride:(ls("proxy_prefix")||"")).trim();
+  if(prefix){
+    if(prefix.indexOf("{url}")>-1)return prefix.replace(/\{url\}/g,encodeURIComponent(target));
+    return prefix+encodeURIComponent(target);
   }
+  return target;
+}
+function openAny(u){
+  if(!openBlank(u))window.open(u,"_blank","noopener");
+}
+function copyText(t,btn){
+  var old=btn?btn.textContent:"";
+  function done(){if(btn){btn.textContent="Copied";setTimeout(function(){btn.textContent=old},1200)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){})}
+  else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()}
 }
 
-function loadScriptOnce(src){
-  return new Promise(function(resolve, reject){
-    if (document.querySelector('script[data-sj-src="' + src + '"]')) { resolve(); return; }
-    var s = document.createElement("script");
-    s.src = src;
-    s.dataset.sjSrc = src;
-    s.onload = resolve;
-    s.onerror = reject;
-    document.head.appendChild(s);
-  });
+function embedded(){
+  if(window.top===window)return false;
+  try{return window.top.location.href==="about:blank"}catch(e){return false}
 }
-
-function initScramjetEngine(){
-  var prefix = sjState.prefix || "/scram/";
-  if (!prefix.endsWith("/")) prefix += "/";
-  var swPath = prefix + "sw.js";
-  var bundlePath = prefix + "scramjet.all.js";
-
-  var isSecureHost = (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
-  if (!("serviceWorker" in navigator) || !isSecureHost) {
-    sjState.ready = false;
-    sjState.controller = null;
-    updateScramjetBadge("", "Single-File Fallback Active", "Host with Scramjet bundle for full SW interception.");
-    testWispConnection(sjState.wispUrl);
-    return Promise.resolve(false);
-  }
-
-  return loadScriptOnce(bundlePath)
-    .then(function(){
-      if (!window.$scramjetLoadController) throw new Error("Scramjet controller global missing");
-      var loaded = window.$scramjetLoadController();
-      var ScramjetController = loaded.ScramjetController;
-      var ctrl = new ScramjetController({
-        files: {
-          wasm: prefix + "scramjet.wasm.wasm",
-          all: prefix + "scramjet.all.js",
-          sync: prefix + "scramjet.sync.js"
-        }
-      });
-      return ctrl.init().then(function(){
-        return navigator.serviceWorker.register(swPath, { scope: "/" }).then(function(){
-          sjState.controller = ctrl;
-          sjState.ready = true;
-          // Configure BareMux / ProxyTransports if available
-          if (window.BareMux && window.BareMux.BareMuxConnection) {
-            try {
-              var conn = new window.BareMux.BareMuxConnection(prefix + "baremux-worker.js");
-              var transportPkg = sjState.transport === "libcurl" ? "/libcurl/index.mjs" : "/epoxy/index.mjs";
-              conn.setTransport(transportPkg, [{ wisp: sjState.wispUrl }]);
-            } catch (e) {}
-          }
-          testWispConnection(sjState.wispUrl);
-          return true;
-        });
-      });
-    })
-    .catch(function(){
-      sjState.ready = false;
-      sjState.controller = null;
-      updateScramjetBadge("", "Single-File Fallback Active", "Host with Scramjet bundle for full SW interception.");
-      testWispConnection(sjState.wispUrl);
-      return false;
-    });
+function isLocalPreview(){
+  try{
+    if(location.protocol==="file:")return true;
+    if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return true;
+    if(/[?&]preview=1(?:&|$)/.test(location.search))return true;
+  }catch(e){}
+  return false;
 }
-
-function encodeWithScramjet(targetUrl){
-  if (sjState.ready && sjState.controller && typeof sjState.controller.encodeUrl === "function") {
-    return sjState.controller.encodeUrl(targetUrl);
-  }
-  if (typeof window.__scramjet$encodeUrl === "function") {
-    return window.__scramjet$encodeUrl(targetUrl);
-  }
-  return null;
+function openHtml(){
+  var st=getSavedTab();
+  var w=window.open("about:blank","_blank");
+  if(!w){showSite();return}
+  var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+  w.document.open();w.document.write(html);w.document.close();
+  applyTabToDoc(w.document,st.title,st.icon);
+  location.replace(AFTER);
 }
-
-function setProxyMode(mode){
-  proxyMode = mode;
-  $("px-mode-scramjet").className = mode === "scramjet" ? "sm" : "g sm";
-  $("px-mode-direct").className = mode === "direct" ? "sm" : "g sm";
-  $("px-mode-reader").className = mode === "reader" ? "sm" : "g sm";
-  if (currentProxyUrl) loadProxyUrl(currentProxyUrl, false);
+function showSite(){
+  unlocked=true;
+  $("gate").classList.add("hide");
+  $("app").classList.remove("hide");
+  applyTabToDoc(document,getSavedTab().title,getSavedTab().icon);
 }
-
-function buildTargetFromInput(raw){
-  var q = (raw || "").trim();
-  if (!q) return "https://search.brave.com/";
-  if (isLikelyUrl(q)) return norm(q);
-  return BRAVE_BASE + encodeURIComponent(q);
-}
-
-function resolveProxyFrameSrc(targetUrl){
-  if (proxyMode === "scramjet") {
-    var encoded = encodeWithScramjet(targetUrl);
-    if (encoded) return encoded;
-    // Fallback when running as a standalone single-file HTML without /scram/ Service Worker
-    return targetUrl;
-  }
-  if (proxyMode === "reader") {
-    return "https://r.jina.ai/" + targetUrl;
-  }
-  return targetUrl;
-}
-
-function loadProxyUrl(targetUrl, pushHistory){
-  currentProxyUrl = targetUrl;
-  $("px-input").value = targetUrl;
-  var frameSrc = resolveProxyFrameSrc(targetUrl);
-  $("proxy-frame").src = frameSrc;
-
-  if (pushHistory !== false) {
-    proxyHistory = proxyHistory.slice(0, proxyHistIdx + 1);
-    proxyHistory.push(targetUrl);
-    proxyHistIdx = proxyHistory.length - 1;
-  }
-
-  $("px-back").disabled = proxyHistIdx <= 0;
-  $("px-fwd").disabled = proxyHistIdx >= proxyHistory.length - 1;
-
-  var isBrave = targetUrl.indexOf("search.brave.com") > -1;
-  var modeLabel = proxyMode === "scramjet"
-    ? (sjState.ready ? "Scramjet 2.x + " + sjState.transport.toUpperCase() + " E2E" : "Scramjet Fallback -> Direct")
-    : (proxyMode === "reader" ? "Reader Fallback" : "Direct Frame");
-
-  $("px-status").innerHTML = (isBrave ? "Brave Search" : "Browsing") +
-    " [" + modeLabel + "]: <code>" +
-    targetUrl.replace(/</g, "&lt;") + "</code>";
-}
-
-function navigateProxy(){
-  var target = buildTargetFromInput($("px-input").value);
-  loadProxyUrl(target, true);
-}
-
-$("px-go").onclick = navigateProxy;
-$("px-input").addEventListener("keydown", function(e){
-  if (e.key === "Enter") navigateProxy();
-});
-$("px-home").onclick = function(){
-  $("px-input").value = "";
-  loadProxyUrl("https://search.brave.com/", true);
-};
-$("px-reload").onclick = function(){
-  if (currentProxyUrl) loadProxyUrl(currentProxyUrl, false);
-};
-$("px-back").onclick = function(){
-  if (proxyHistIdx > 0) {
-    proxyHistIdx--;
-    loadProxyUrl(proxyHistory[proxyHistIdx], false);
-  }
-};
-$("px-fwd").onclick = function(){
-  if (proxyHistIdx < proxyHistory.length - 1) {
-    proxyHistIdx++;
-    loadProxyUrl(proxyHistory[proxyHistIdx], false);
-  }
-};
-$("px-mode-scramjet").onclick = function(){ setProxyMode("scramjet"); };
-$("px-mode-direct").onclick = function(){ setProxyMode("direct"); };
-$("px-mode-reader").onclick = function(){ setProxyMode("reader"); };
-
-$("sj-toggle-cfg").onclick = function(){
-  $("sj-cfg-panel").classList.toggle("hide");
-};
-$("sj-wisp-url").value = sjState.wispUrl;
-$("sj-transport").value = sjState.transport;
-$("sj-prefix").value = sjState.prefix;
-
-$("sj-apply-cfg").onclick = function(){
-  sjState.wispUrl = $("sj-wisp-url").value.trim() || "wss://wisp.mercurywork.shop/";
-  sjState.transport = $("sj-transport").value || "epoxy";
-  sjState.prefix = $("sj-prefix").value.trim() || "/scram/";
-  ls("sj_cfg", { wispUrl: sjState.wispUrl, transport: sjState.transport, prefix: sjState.prefix });
-  initScramjetEngine().then(function(){
-    if (currentProxyUrl) loadProxyUrl(currentProxyUrl, false);
-  });
-};
-$("sj-test-wisp").onclick = function(){
-  testWispConnection($("sj-wisp-url").value.trim());
-};
-
-$("px-blank").onclick = function(){
-  var target = buildTargetFromInput($("px-input").value || currentProxyUrl);
-  var cloakedTarget = (proxyMode === "scramjet" && encodeWithScramjet(target)) || target;
-  openAny(cloakedTarget);
-};
-$("px-open-tab").onclick = function(){
-  var target = buildTargetFromInput($("px-input").value || currentProxyUrl);
-  var cloakedTarget = (proxyMode === "scramjet" && encodeWithScramjet(target)) || target;
-  openSyncedWindow(cloakedTarget);
-};
-$("px-full").onclick = function(){
-  var shell = $("proxy-shell");
-  shell.classList.toggle("full");
-  $("px-full").textContent = shell.classList.contains("full") ? "Exit Fullscreen" : "Fullscreen";
-};
-$("px-save-link").onclick = function(){
-  var target = buildTargetFromInput($("px-input").value || currentProxyUrl);
-  var savedLinks = ls("links") || [];
-  var host = target;
-  try { host = new URL(target).hostname; } catch (e) {}
-  savedLinks.unshift({ c: "Proxy", n: host, l: target });
-  ls("links", savedLinks);
-  var btn = $("px-save-link");
-  btn.textContent = "Saved!";
-  setTimeout(function(){ btn.textContent = "+ Save URL to Links"; }, 1200);
-};
-
-// Bootstrap Scramjet 2.x + Wisp + Brave Search Proxy
-initScramjetEngine().then(function(){
-  setProxyMode("scramjet");
+$("f").addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  if(this.value==="2"){this.value="";openHtml();return}
+  if(this.value!==CODE&&this.value!=="1"){this.value="";return}
+  if(openBlank(SELF)){location.replace(AFTER)}else{showSite()}
 });
 
-/* =====================================================
-   LINKS LIST
-   ===================================================== */
-function parseLinks(txt){
-  var out = [];
+function go(p){
+  ["home","games","proxy","links","chat","music","watch","media","settings"].forEach(function(x){$(x).classList.toggle("hide",x!==p)});
+  [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.p===p)});
+  if(p==="settings")syncTabControls();
+}
+$("nav").addEventListener("click",function(e){if(e.target.dataset.p)go(e.target.dataset.p)});
+$("bns").onclick=function(){openAny(INTERSTELLAR)};
+
+/* Parse lines */
+function parse(txt){
+  var out=[];
   txt.split("\n").forEach(function(line){
-    line = line.trim();
-    if (!line || line[0] === "#") return;
-    var p = line.split("|").map(function(x){ return x.trim(); });
-    if (p.length >= 3) out.push({ c: p[0], n: p[1], l: p.slice(2).join("|").trim(), p: 1 });
-    else if (p.length === 2 && p[1]) out.push({ n: p[0], l: p[1], p: 1 });
+    line=line.trim();if(!line||line[0]==="#")return;
+    var p=line.split("|").map(function(x){return x.trim()});
+    if(p.length>=3)out.push({c:p[0],n:p[1],l:p.slice(2).join("|").trim(),p:1});
+    else if(p.length===2&&p[1])out.push({n:p[0],l:p[1],p:1});
   });
   return out;
 }
 
-(function initLinks(){
-  var pre = parseLinks(LINKS), items = ls("links") || [], ed = -1, flt = "";
-  var N = $("kn"), L = $("kl"), T = $("kt"), S = $("ks"), C = $("kc"), X = $("kx"), F = $("kf"), D = $("kd"), Q = $("kq");
+/* Games + saved progress */
+(function(){
+  var baseGames=parse(GAMES);
+  var customGames=ls("custom_games")||[];
+  var progressMap=ls("game_progress")||{};
+  var editIdx=-1,flt="";
 
-  function reset(){ ed = -1; N.value = ""; L.value = ""; T.value = ""; S.textContent = "Add link"; C.classList.add("hide"); }
+  function keyFor(g){return (g.n+"|"+g.l).toLowerCase()}
+  function saveState(){
+    ls("custom_games",customGames);
+    ls("game_progress",progressMap);
+  }
+  function resetForm(){
+    editIdx=-1;$("gn").value="";$("gl").value="";$("gt").value="";$("gpr").value="";$("gst").value="Playing";
+    $("gs").textContent="Add game";$("gc").classList.add("hide");
+  }
+  function chips(cs){
+    $("gf").innerHTML="";$("gd").innerHTML="";
+    cs.forEach(function(c){var o=document.createElement("option");o.value=c;$("gd").appendChild(o)});
+    if(cs.length<2)return;
+    ["All"].concat(cs).forEach(function(c){
+      var b=document.createElement("button");b.textContent=c;
+      b.className=(c==="All"?!flt:flt===c)?"":"g";
+      b.onclick=function(){flt=c==="All"?"":c;draw()};$("gf").appendChild(b);
+    });
+  }
   function draw(){
-    items = ls("links") || [];
-    var all = pre.concat(items), cs = [];
-    all.forEach(function(g){ var c = g.c || "Other"; if (cs.indexOf(c) < 0) cs.push(c); });
-    D.innerHTML = "";
-    cs.forEach(function(c){ var o = document.createElement("option"); o.value = c; D.appendChild(o); });
-
-    F.innerHTML = "";
-    if (cs.length > 1) {
-      ["All"].concat(cs).forEach(function(c){
-        var b = document.createElement("button");
-        b.textContent = c;
-        b.className = (c === "All" ? !flt : flt === c) ? "sm" : "g sm";
-        b.onclick = function(){ flt = c === "All" ? "" : c; draw(); };
-        F.appendChild(b);
+    var all=baseGames.concat(customGames);
+    var cs=[];all.forEach(function(g){var c=g.c||"Other";if(cs.indexOf(c)<0)cs.push(c)});
+    var q=$("gq").value.trim().toLowerCase();
+    $("gx").innerHTML="";
+    var shown=0;
+    cs.forEach(function(c){
+      if(flt&&flt!==c)return;
+      var items=all.filter(function(g,idx){
+        var prog=progressMap[keyFor(g)]||{};
+        var hay=(g.n+" "+(g.c||"")+" "+g.l+" "+(prog.status||"")+" "+(prog.note||"")).toLowerCase();
+        return (g.c||"Other")===c && (!q||hay.indexOf(q)>-1);
       });
-    }
+      if(!items.length)return;
+      var h=document.createElement("h2");h.textContent=c;h.style.fontSize="1.05rem";h.style.margin="14px 0 8px";
+      $("gx").appendChild(h);
+      items.forEach(function(g){
+        var customIdx=customGames.indexOf(g);
+        var pData=progressMap[keyFor(g)]||{status:"Playing",note:""};
+        var card=document.createElement("div");card.className="card";
+        var title=document.createElement("b");title.textContent=g.n;
+        var stTag=document.createElement("span");stTag.className="tag";stTag.textContent=pData.status||"Playing";
+        var url=document.createElement("div");url.className="note";url.style.wordBreak="break-all";url.textContent=g.l;
 
-    var q = Q.value.trim().toLowerCase();
-    X.innerHTML = "";
-    all.forEach(function(g, i){
-      var c = g.c || "Other";
-      if (flt && flt !== c) return;
-      if (q && (g.n + " " + c + " " + g.l).toLowerCase().indexOf(q) < 0) return;
-      var card = document.createElement("div");
-      card.className = "card";
-      var t = document.createElement("b"); t.textContent = g.n + " ";
-      var bg = document.createElement("span"); bg.className = "badge"; bg.textContent = c;
-      var u = document.createElement("div"); u.className = "note"; u.style.wordBreak = "break-all"; u.textContent = g.l;
-      var r = document.createElement("div"); r.className = "row"; r.style.marginTop = "8px";
-
-      var bBlank = document.createElement("button"); bBlank.className = "sm"; bBlank.textContent = "about:blank";
-      bBlank.onclick = function(){ openAny(norm(g.l)); };
-
-      var bProxy = document.createElement("button"); bProxy.className = "g sm"; bProxy.textContent = "Open in Brave Proxy";
-      bProxy.onclick = function(){ go("proxy"); loadProxyUrl(norm(g.l), true); };
-
-      var bCopy = document.createElement("button"); bCopy.className = "g sm"; bCopy.textContent = "Copy";
-      bCopy.onclick = function(){ copyText(g.l, bCopy); };
-
-      r.append(bBlank, bProxy, bCopy);
-      if (!g.p) {
-        var idx = i - pre.length;
-        var bDel = document.createElement("button"); bDel.className = "g sm"; bDel.textContent = "Delete";
-        bDel.onclick = function(){ items.splice(idx, 1); ls("links", items); draw(); };
-        r.appendChild(bDel);
-      }
-      card.append(t, bg, u, r);
-      X.appendChild(card);
-    });
-  }
-  S.onclick = function(){
-    var l = L.value.trim(), n = N.value.trim(), c = T.value.trim();
-    if (!l) return;
-    if (!n) { try { n = new URL(norm(l)).hostname; } catch (e) { n = l; } }
-    items.unshift({ n: n, l: l, c: c || "Other" });
-    ls("links", items);
-    reset();
-    draw();
-  };
-  C.onclick = reset;
-  Q.addEventListener("input", draw);
-  $("kp").onclick = function(){
-    if (navigator.clipboard && navigator.clipboard.readText) {
-      navigator.clipboard.readText().then(function(t){ L.value = t.trim(); }).catch(function(){});
-    }
-  };
-  draw();
-})();
-
-/* =====================================================
-   QUICK SEARCH FLOATING POPUP (GAMES + LINKS + BRAVE)
-   ===================================================== */
-function renderQuickPop(){
-  var list = $("qpop-list");
-  var q = ($("qpop-in").value || "").trim().toLowerCase();
-  list.innerHTML = "";
-
-  var games = loadGameLibrary().map(function(g){ return { type: "Game", n: g.n, l: g.l, extra: g.progress }; });
-  var links = parseLinks(LINKS).concat(ls("links") || []).map(function(k){ return { type: "Link", n: k.n, l: k.l, extra: "" }; });
-  var matches = games.concat(links).filter(function(item){
-    return !q || (item.n + " " + item.l + " " + item.type).toLowerCase().indexOf(q) > -1;
-  }).slice(0, 8);
-
-  if (!matches.length) {
-    list.innerHTML = '<p class="note" style="margin:0">No local matches. Click <b>Brave</b> to search the web.</p>';
-    return;
-  }
-  matches.forEach(function(item){
-    var d = document.createElement("div");
-    d.className = "qitem";
-    d.innerHTML = '<div class="row" style="justify-content:space-between"><b>' +
-      item.n.replace(/</g, "&lt;") + '</b><span class="badge">' + item.type + '</span></div>' +
-      '<div class="note" style="font-size:.8rem;word-break:break-all">' + item.l.replace(/</g, "&lt;") + '</div>';
-    d.onclick = function(){
-      toggleQuickPop(false);
-      openAny(norm(item.l));
-    };
-    list.appendChild(d);
-  });
-}
-
-function toggleQuickPop(force){
-  var pop = $("qpop");
-  var open = typeof force === "boolean" ? force : pop.classList.contains("hide");
-  pop.classList.toggle("hide", !open);
-  if (open) {
-    renderQuickPop();
-    setTimeout(function(){ $("qpop-in").focus(); }, 0);
-  }
-}
-$("qfab").onclick = function(){ toggleQuickPop(); };
-$("qpop-close").onclick = function(){ toggleQuickPop(false); };
-$("qpop-in").addEventListener("input", renderQuickPop);
-$("qpop-brave").onclick = function(){
-  var q = $("qpop-in").value.trim();
-  toggleQuickPop(false);
-  go("proxy");
-  loadProxyUrl(buildTargetFromInput(q), true);
-};
-$("qpop-go").onclick = function(){
-  var q = $("qpop-in").value.trim();
-  if (!q) return;
-  toggleQuickPop(false);
-  openAny(buildTargetFromInput(q));
-};
-$("qpop-in").addEventListener("keydown", function(e){
-  if (e.key === "Enter") $("qpop-brave").click();
-  if (e.key === "Escape") toggleQuickPop(false);
-});
-
-/* =====================================================
-   PANIC & KEYBOARD CONTROLS (3, 4, 5)
-   ===================================================== */
-function panicExit(){
-  if (!unlocked) return;
-  try { window.top.location.href = CL; } catch (e) { location.href = CL; }
-}
-$("eye").addEventListener("click", panicExit);
-
-document.addEventListener("keydown", function(e){
-  var t = document.activeElement && document.activeElement.tagName;
-  if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "3") {
-    try { window.close(); } catch (err) {}
-    try { if (window.top && window.top !== window) window.top.close(); } catch (err) {}
-  } else if (e.key === "4") {
-    openSyncedWindow(SELF || "about:blank");
-  } else if (unlocked && e.key === "5") {
-    panicExit();
-  }
-});
-
-/* =====================================================
-   WATCH & MUSIC
-   ===================================================== */
-function embedEl(u){
-  var m, e;
-  function fr(src, h){
-    e = document.createElement("iframe");
-    e.src = src;
-    e.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
-    e.setAttribute("allowfullscreen", "");
-    if (h) e.style.cssText = "aspect-ratio:auto;height:" + h + "px";
-    return e;
-  }
-  if (m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)) return fr("https://www.youtube-nocookie.com/embed/" + m[1]);
-  if (m = u.match(/youtube\.com\/playlist\?(?:[^#]*&)?list=([\w-]+)/)) return fr("https://www.youtube-nocookie.com/embed/videoseries?list=" + m[1]);
-  if (/^https?:\/\/(www\.|m\.)?soundcloud\.com\//i.test(u)) return fr("https://w.soundcloud.com/player/?auto_play=true&url=" + encodeURIComponent(u), 300);
-  if (m = u.match(/open\.spotify\.com\/(track|album|playlist|artist|episode|show)\/(\w+)/)) return fr("https://open.spotify.com/embed/" + m[1] + "/" + m[2], 352);
-  if (m = u.match(/vimeo\.com\/(\d+)/)) return fr("https://player.vimeo.com/video/" + m[1]);
-  var t = /\.(mp4|webm|mov|ogv)(\?|#|$)/i.test(u) ? "video" : /\.(mp3|wav|m4a|aac|flac|ogg)(\?|#|$)/i.test(u) ? "audio" : "";
-  if (t) { e = document.createElement(t); e.src = u; e.controls = true; return e; }
-  return null;
-}
-$("vg").onclick = function(){
-  var u = $("vi").value.trim(); if (!u) return;
-  var box = $("vp"); box.innerHTML = "";
-  var e = embedEl(u);
-  if (e) box.appendChild(e); else box.textContent = "Unsupported link format. Paste a YouTube, Vimeo, SoundCloud, Spotify, or direct .mp4/.mp3 URL.";
-};
-$("vs").onclick = function(){
-  openSyncedWindow("https://www.youtube.com/results?search_query=" + encodeURIComponent($("vi").value.trim()));
-};
-
-function musicSearch(){
-  var q = $("mq").value.trim(), box = $("mr"); if (!q) return;
-  box.innerHTML = '<p class="note">Searching...</p>';
-  fetch("https://itunes.apple.com/search?media=music&entity=song&limit=20&term=" + encodeURIComponent(q))
-    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-    .then(function(d){
-      box.innerHTML = "";
-      var res = (d.results || []).filter(function(x){ return x.previewUrl; });
-      if (!res.length) { box.innerHTML = '<p class="note">No results.</p>'; return; }
-      res.forEach(function(x){
-        var c = document.createElement("div"); c.className = "card";
-        var row = document.createElement("div"); row.className = "sr";
-        var im = document.createElement("img"); im.alt = ""; im.src = x.artworkUrl100 || "";
-        var t = document.createElement("div"); t.className = "t";
-        var n = document.createElement("b"); n.textContent = x.trackName || "";
-        var a = document.createElement("div"); a.className = "note"; a.textContent = (x.artistName || "") + (x.collectionName ? " \u2022 " + x.collectionName : "");
-        var au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = x.previewUrl;
-        t.append(n, a, au); row.append(im, t); c.appendChild(row); box.appendChild(c);
-      });
-    })
-    .catch(function(){ box.innerHTML = '<p class="note">Search failed.</p>'; });
-}
-$("mgo").onclick = musicSearch;
-$("mq").addEventListener("keydown", function(e){ if (e.key === "Enter") musicSearch(); });
-document.addEventListener("play", function(e){
-  if (e.target.tagName !== "AUDIO") return;
-  [].forEach.call($("mr").querySelectorAll("audio"), function(a){ if (a !== e.target) a.pause(); });
-}, true);
-
-/* =====================================================
-   TAB CLOAKER CONTROLS
-   ===================================================== */
-function saveTabState(title, icon, presetIndex, statusText){
-  var cleanTitle = (title && String(title).trim()) ? String(title).trim() : "New Tab";
-  var cleanIcon = icon || DEFAULT_ICON;
-  var state = { title: cleanTitle, icon: cleanIcon, presetIndex: typeof presetIndex === "number" ? presetIndex : -1 };
-  ls("custom_tab", state);
-  syncAllTabs(state);
-  syncTabControls(statusText || "Saved for this browser.");
-}
-function syncTabControls(statusText){
-  var st = getSavedTab();
-  if ($("tabNameInput")) $("tabNameInput").value = st.title;
-  if ($("tabPrevTitle")) $("tabPrevTitle").textContent = st.title;
-  if ($("tabPrevImg")) $("tabPrevImg").src = st.icon;
-  if ($("tabStatus") && statusText) $("tabStatus").textContent = statusText;
-  var btns = $("tbb") ? $("tbb").querySelectorAll("button") : [];
-  btns.forEach(function(b, idx){ b.classList.toggle("active-preset", st.presetIndex === idx); });
-}
-function initTabPage(){
-  syncAllTabs(getSavedTab());
-  syncTabControls("Saved automatically for this browser.");
-}
-(function(){
-  var box = $("tbb");
-  if (box) {
-    TABS.forEach(function(t, i){
-      var b = document.createElement("button");
-      b.type = "button";
-      var im = document.createElement("img"); im.alt = ""; im.src = t[1]; b.appendChild(im);
-      b.appendChild(document.createTextNode(t[2]));
-      b.onclick = function(){ saveTabState(t[0], t[1], i, "Applied preset: " + t[2]); };
-      box.appendChild(b);
-    });
-  }
-  $("tabNameSave").onclick = function(){
-    var st = getSavedTab();
-    saveTabState($("tabNameInput").value, st.icon, -1, "Tab name saved.");
-  };
-  $("tabFileInput").addEventListener("change", function(){
-    var file = this.files && this.files[0]; if (!file) return;
-    var st = getSavedTab();
-    var reader = new FileReader();
-    reader.onload = function(){ saveTabState(st.title, reader.result, -1, "Uploaded icon saved."); };
-    reader.readAsDataURL(file);
-    this.value = "";
-  });
-  $("tabClearImg").onclick = function(){
-    var st = getSavedTab();
-    saveTabState(st.title, DEFAULT_ICON, -1, "Icon reset.");
-  };
-  $("tabResetBtn").onclick = function(){
-    saveTabState("New Tab", DEFAULT_ICON, 0, "Reset to default.");
-  };
-  syncAllTabs(getSavedTab());
-})();
-
-/* =====================================================
-   CHAT (NTFY RELAY)
-   ===================================================== */
-var KEY = "hm-4q8z1v", RELAY = "https://ntfy.sh/", me = ls("me"), dms = ls("dms") || {}, unr = 0, seen = {}, srcs = [], room = [], peer = "";
-function lc(s){ return String(s).toLowerCase().replace(/[^a-z0-9_]/g, ""); }
-function tp(s){ return RELAY + KEY + "-" + s; }
-function drawMsgs(id, list){
-  var box = $(id); box.innerHTML = "";
-  list.forEach(function(m){
-    var d = document.createElement("div"); d.className = "m";
-    var b = document.createElement("b"); b.textContent = m.u + ": ";
-    var s = document.createElement("span"); s.textContent = m.m;
-    d.append(b, s); box.appendChild(d);
-  });
-  box.scrollTop = box.scrollHeight;
-}
-function sub(t, fn, st){
-  var es = new EventSource(tp(t) + "/sse?since=6h");
-  if (st) {
-    es.onopen = function(){ $("cst").textContent = ""; };
-    es.onerror = function(){ $("cst").textContent = "Chat relay unreachable on this network."; };
-  }
-  es.onmessage = function(e){
-    try {
-      var ev = JSON.parse(e.data);
-      if (ev.event !== "message" || seen[ev.id]) return;
-      seen[ev.id] = 1;
-      var m = JSON.parse(ev.message);
-      if (typeof m.u === "string" && typeof m.m === "string") fn(m);
-    } catch (x) {}
-  };
-  srcs.push(es);
-}
-function startChat(){
-  $("lg").classList.add("hide"); $("cv").classList.remove("hide");
-  $("cn").textContent = me.n;
-  room = [];
-  sub("room", function(m){ room.push(m); if (room.length > 80) room.shift(); drawMsgs("rl", room); }, 1);
-}
-$("li").onclick = function(){ var n = lc($("un").value); if (!n) return; me = { n: n }; ls("me", me); startChat(); };
-$("gu").onclick = function(){ me = { n: "guest" + (1000 + Math.floor(Math.random() * 9000)) }; ls("me", me); startChat(); };
-$("lo").onclick = function(){ srcs.forEach(function(e){ e.close(); }); srcs = []; me = null; ls("me", null); $("cv").classList.add("hide"); $("lg").classList.remove("hide"); };
-$("rs").onclick = function(){
-  var v = $("rt").value.trim(); if (!v || !me) return; $("rt").value = "";
-  fetch(tp("room"), { method: "POST", body: JSON.stringify({ u: me.n, m: v.slice(0, 300) }) });
-};
-if (me) startChat();
-
-/* =====================================================
-   MEDIA DOC & VAULT
-   ===================================================== */
-(function(){
-  var DOC = "https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/edit?usp=drivesdk";
-  var EMB = "https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/preview";
-  var loaded = false, prevGo = go;
-  go = function(p){
-    prevGo(p);
-    if (p === "media" && !loaded) { $("mfr").src = EMB; loaded = true; }
-  };
-  $("mop").onclick = function(){ openAny(EMB); };
-  $("mcp").onclick = function(e){ copyText(DOC, e.target); };
-  $("mfs").onclick = function(){ $("mwin").classList.toggle("full"); };
-  $("vdl").onclick = function(){
-    var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    var a = document.createElement("a"), url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-    a.href = url; a.download = "new-tab-portal.html"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
-    $("vst").textContent = "Downloaded.";
-  };
-})();
-
-/* Eye Pupil Tracking */
-var pup = $("pup");
-window.addEventListener("pointermove", function(e){
-  var r = $("eye").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
-  pup.style.transform = "translate(" + (dx / d * 16) + "px," + (dy / d * 7) + "px)";
-});
-
-if (embedded() || isLocalPreview()) showSite();
-</script>
-</body>
-</html>
+        var row=document.createElement("div");row.className="row";row.style.marginTop="8px";
+        var bOpen=document.createElement("button");bOpen.textContent="Open in about:blank";
+        bOpen.onclick=function(){openAny(norm(g.l))};
+        var bTab=document.createElement("button");bTab.className="g";bTab.textContent="Open tab";
+        bTab.onclick=function(){window.open(norm(g.l),"_blank","noopener")};
+        var bCopy=document.createElement("button");bCopy.className="g";
