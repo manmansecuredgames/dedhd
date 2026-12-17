@@ -115,16 +115,16 @@ details.ab li{margin-bottom:4px}
 .qitem:hover{border-color:var(--acc)}
 
 #media{max-width:1000px}
-#mwin{position:relative;width:100%;height:70vh;min-width:240px;min-height:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;z-index:5}
-#mbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-#mbar .row{gap:6px}
-#mbar button{padding:6px 10px;font-size:.85rem}
-#mfr{flex:1;width:100%;border:0;background:#fff;min-height:0}
-#mwin.busy #mfr{pointer-events:none}
-#mrs{position:absolute;right:0;bottom:0;width:28px;height:28px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--acc) 50%)}
-#mwin.full{position:fixed;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0;z-index:95;padding-top:calc(48px + env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
-#mwin.full #mrs,#mwin:fullscreen #mrs{display:none}
-#mwin:fullscreen{width:100%!important;height:100%!important;transform:none!important;border-radius:0}
+.mwin{position:relative;width:100%;height:70vh;min-width:240px;min-height:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;z-index:5;margin-bottom:18px}
+.mbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.mbar .row{gap:6px}
+.mbar button{padding:6px 10px;font-size:.85rem}
+.mfr{flex:1;width:100%;border:0;background:#fff;min-height:0}
+.mwin.busy .mfr{pointer-events:none}
+.mrs{position:absolute;right:0;bottom:0;width:28px;height:28px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--acc) 50%)}
+.mwin.full{position:fixed;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0;z-index:95;margin-bottom:0;padding-top:calc(48px + env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+.mwin.full .mrs,.mwin:fullscreen .mrs{display:none}
+.mwin:fullscreen{width:100%!important;height:100%!important;transform:none!important;border-radius:0;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -161,12 +161,13 @@ details.ab li{margin-bottom:4px}
           <li><b>Chat</b> - a shared room plus DMs, with optional profile picture, banner and bio.</li>
           <li><b>Music</b> - search songs and play free 30-second previews.</li>
           <li><b>Watch</b> - play YouTube, Vimeo, SoundCloud, Spotify or direct video/audio links.</li>
-          <li><b>Media</b> - a movable, resizable window with the movie links document.</li>
+          <li><b>Media</b> - movable, resizable windows for both media documents with copy options.</li>
           <li><b>Settings</b> - includes <b>Appearance &amp; Background</b>, <b>Make New Tabs</b>, <b>Tab Options</b>, <b>Controls</b>, and <b>Vault</b>.</li>
           <li>Tap the search button on any page for a quick about:blank launcher &amp; search pop-up.</li>
         </ul>
         <h3>Updates</h3>
         <ul>
+          <li>Added second embedded Google Doc on top of the <b>Media</b> page with <b>Copy text</b> and <b>Copy link</b> options for both docs.</li>
           <li>Added dedicated <b>Game Library</b> tab in the top navigation bar with saved progress, custom game options, save notes, and filtering.</li>
           <li>Added dynamic custom tab creation (`Make New Tabs`) and persistent color + background photo settings.</li>
           <li>Added Canvas Dashboard, CMS LaunchPad, Google Drive, Google Gmail, Google Docs, and Reset (E) presets with accurate icons.</li>
@@ -318,12 +319,38 @@ details.ab li{margin-bottom:4px}
 
   <section id="media" class="pg hide">
     <h1>Media</h1>
-    <div id="mwin">
-      <div id="mbar"><b>Movie links</b><div class="row"><button id="mop" class="g">Open in about:blank</button><button id="mcp" class="g">Copy link</button><button id="mfs" class="g">Fullscreen</button><button id="mrt" class="g">Reset</button></div></div>
-      <iframe id="mfr" title="Media document" allow="fullscreen" allowfullscreen></iframe>
-      <div id="mrs" aria-label="Resize"></div>
+
+    <div id="mwin2" class="mwin">
+      <div id="mbar2" class="mbar">
+        <b>Media doc</b>
+        <div class="row">
+          <button id="mop2" class="g">Open in about:blank</button>
+          <button id="mcp2" class="g">Copy link</button>
+          <button id="mct2" class="g">Copy text</button>
+          <button id="mfs2" class="g">Fullscreen</button>
+          <button id="mrt2" class="g">Reset</button>
+        </div>
+      </div>
+      <iframe id="mfr2" class="mfr" title="Media document 2" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+      <div id="mrs2" class="mrs" aria-label="Resize"></div>
     </div>
-    <p class="note">Drag the top bar to move it and the corner to resize it. If the document stays blank, it needs to be shared as "anyone with the link can view".</p>
+
+    <div id="mwin" class="mwin">
+      <div id="mbar" class="mbar">
+        <b>Movie links</b>
+        <div class="row">
+          <button id="mop" class="g">Open in about:blank</button>
+          <button id="mcp" class="g">Copy link</button>
+          <button id="mct" class="g">Copy text</button>
+          <button id="mfs" class="g">Fullscreen</button>
+          <button id="mrt" class="g">Reset</button>
+        </div>
+      </div>
+      <iframe id="mfr" class="mfr" title="Media document" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+      <div id="mrs" class="mrs" aria-label="Resize"></div>
+    </div>
+
+    <p class="note">You can highlight and copy anything directly inside either doc. Drag a top bar to move it, drag the corner to resize it, or click <b>Copy text</b> to open a plain selectable text view of that doc. If a document stays blank, it needs to be shared as "anyone with the link can view".</p>
   </section>
 
   <div id="custom-sections"></div>
@@ -540,6 +567,7 @@ School | Cineos | https://cineosweb.github.io
 School | Type 1111 | https://blooket.uk/
 School | Surf net | https://surfd.net
 School | Froggie arcade | https://trinitypreschoolmp.org
+School | Media doc  | https://docs.google.com/document/d/1AwSTQ3l6Oy_l4I-ABgbrkS1oSAPuZPwgKZNFDvEx4FU/edit?usp=drivesdk
 School | Movie links  | https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/edit?usp=drivesdk
 Troll | Troll Blook | https://blooketbot.schoolcheats.net
 Media | All links | https://ahoylist.net
@@ -2029,67 +2057,101 @@ if(embedded()||isLocalPreview())showSite();
 })();
 </script>
 <script>
-/* ADDED: Media page - embedded doc you can move, resize and fullscreen */
+/* ADDED: Media page - two embedded docs (new doc on top) you can move, resize, fullscreen and copy from */
 (function(){
-  var DOC="https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/edit?usp=drivesdk";
-  var EMB="https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/preview";
-  var win=$("mwin"),fr=$("mfr"),bar=$("mbar"),loaded=false,tx=0,ty=0;
+  var docs=[
+    {
+      win:"mwin2",fr:"mfr2",bar:"mbar2",rs:"mrs2",fs:"mfs2",rt:"mrt2",op:"mop2",cp:"mcp2",ct:"mct2",
+      doc:"https://docs.google.com/document/d/1AwSTQ3l6Oy_l4I-ABgbrkS1oSAPuZPwgKZNFDvEx4FU/edit?usp=drivesdk",
+      emb:"https://docs.google.com/document/d/1AwSTQ3l6Oy_l4I-ABgbrkS1oSAPuZPwgKZNFDvEx4FU/preview",
+      txt:"https://docs.google.com/document/d/1AwSTQ3l6Oy_l4I-ABgbrkS1oSAPuZPwgKZNFDvEx4FU/export?format=txt",
+      loaded:false,tx:0,ty:0
+    },
+    {
+      win:"mwin",fr:"mfr",bar:"mbar",rs:"mrs",fs:"mfs",rt:"mrt",op:"mop",cp:"mcp",ct:"mct",
+      doc:"https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/edit?usp=drivesdk",
+      emb:"https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/preview",
+      txt:"https://docs.google.com/document/d/15vlrgUvy3LPyaVCr-_3JcxogJvTGcHos4j6R-9d-eOc/export?format=txt",
+      loaded:false,tx:0,ty:0
+    }
+  ];
+
+  function setupDoc(d){
+    var win=$(d.win),fr=$(d.fr),bar=$(d.bar),fsBtn=$(d.fs),hd=$(d.rs);
+
+    /* move */
+    var drag=null;
+    bar.addEventListener("pointerdown",function(e){
+      if(e.target.closest("button")||win.classList.contains("full")||document.fullscreenElement)return;
+      drag={x:e.clientX-d.tx,y:e.clientY-d.ty};bar.setPointerCapture(e.pointerId);win.classList.add("busy");
+    });
+    bar.addEventListener("pointermove",function(e){
+      if(!drag)return;d.tx=e.clientX-drag.x;d.ty=e.clientY-drag.y;
+      win.style.transform="translate("+d.tx+"px,"+d.ty+"px)";
+    });
+    function endDrag(){drag=null;win.classList.remove("busy")}
+    bar.addEventListener("pointerup",endDrag);bar.addEventListener("pointercancel",endDrag);
+
+    /* resize */
+    var rs=null;
+    hd.addEventListener("pointerdown",function(e){
+      var r=win.getBoundingClientRect();
+      rs={x:e.clientX,y:e.clientY,w:r.width,h:r.height};hd.setPointerCapture(e.pointerId);win.classList.add("busy");e.preventDefault();
+    });
+    hd.addEventListener("pointermove",function(e){
+      if(!rs)return;
+      win.style.width=Math.max(240,rs.w+e.clientX-rs.x)+"px";
+      win.style.height=Math.max(200,rs.h+e.clientY-rs.y)+"px";
+    });
+    function endRs(){rs=null;win.classList.remove("busy")}
+    hd.addEventListener("pointerup",endRs);hd.addEventListener("pointercancel",endRs);
+
+    /* fullscreen: real fullscreen when the browser allows it, otherwise fill the screen */
+    function css(){win.classList.add("full");fsBtn.textContent="Exit fullscreen"}
+    fsBtn.onclick=function(){
+      if(document.fullscreenElement===win){document.exitFullscreen();return}
+      if(win.classList.contains("full")){win.classList.remove("full");fsBtn.textContent="Fullscreen";return}
+      var rq=win.requestFullscreen||win.webkitRequestFullscreen;
+      if(rq){try{var pr=rq.call(win);if(pr&&pr.catch)pr.catch(css);return}catch(e){}}
+      css();
+    };
+    document.addEventListener("fullscreenchange",function(){
+      fsBtn.textContent=document.fullscreenElement===win||win.classList.contains("full")?"Exit fullscreen":"Fullscreen";
+    });
+
+    /* reset, open in about:blank, copy link, copy text */
+    $(d.rt).onclick=function(){win.style.width="";win.style.height="";win.style.transform="";d.tx=0;d.ty=0;win.classList.remove("full");fsBtn.textContent="Fullscreen"};
+    $(d.op).onclick=function(){openAny(d.emb)};
+    $(d.cp).onclick=function(e){copyText(d.doc,e.target)};
+    $(d.ct).onclick=function(e){
+      var btn=e.target,old=btn.textContent;
+      btn.textContent="Loading...";
+      fetch(d.txt).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+        copyText(t,btn);
+      }).catch(function(){
+        btn.textContent=old;
+        openAny(d.emb);
+      });
+    };
+  }
+
+  docs.forEach(setupDoc);
 
   var prev=go;
   go=function(p){
     prev(p);
     $("media").classList.toggle("hide",p!=="media");
-    if(p==="media"){if(!loaded){fr.src=EMB;loaded=true}}
-    else{
-      win.classList.remove("full");$("mfs").textContent="Fullscreen";
+    if(p==="media"){
+      docs.forEach(function(d){
+        if(!d.loaded){$(d.fr).src=d.emb;d.loaded=true}
+      });
+    }else{
+      docs.forEach(function(d){
+        $(d.win).classList.remove("full");$(d.fs).textContent="Fullscreen";
+      });
       try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
     }
   };
-
-  /* move */
-  var drag=null;
-  bar.addEventListener("pointerdown",function(e){
-    if(e.target.closest("button")||win.classList.contains("full")||document.fullscreenElement)return;
-    drag={x:e.clientX-tx,y:e.clientY-ty};bar.setPointerCapture(e.pointerId);win.classList.add("busy");
-  });
-  bar.addEventListener("pointermove",function(e){
-    if(!drag)return;tx=e.clientX-drag.x;ty=e.clientY-drag.y;
-    win.style.transform="translate("+tx+"px,"+ty+"px)";
-  });
-  function endDrag(){drag=null;win.classList.remove("busy")}
-  bar.addEventListener("pointerup",endDrag);bar.addEventListener("pointercancel",endDrag);
-
-  /* resize */
-  var hd=$("mrs"),rs=null;
-  hd.addEventListener("pointerdown",function(e){
-    var r=win.getBoundingClientRect();
-    rs={x:e.clientX,y:e.clientY,w:r.width,h:r.height};hd.setPointerCapture(e.pointerId);win.classList.add("busy");e.preventDefault();
-  });
-  hd.addEventListener("pointermove",function(e){
-    if(!rs)return;
-    win.style.width=Math.max(240,rs.w+e.clientX-rs.x)+"px";
-    win.style.height=Math.max(200,rs.h+e.clientY-rs.y)+"px";
-  });
-  function endRs(){rs=null;win.classList.remove("busy")}
-  hd.addEventListener("pointerup",endRs);hd.addEventListener("pointercancel",endRs);
-
-  /* fullscreen: real fullscreen when the browser allows it, otherwise fill the screen */
-  function css(){win.classList.add("full");$("mfs").textContent="Exit fullscreen"}
-  $("mfs").onclick=function(){
-    if(document.fullscreenElement===win){document.exitFullscreen();return}
-    if(win.classList.contains("full")){win.classList.remove("full");$("mfs").textContent="Fullscreen";return}
-    var rq=win.requestFullscreen||win.webkitRequestFullscreen;
-    if(rq){try{var pr=rq.call(win);if(pr&&pr.catch)pr.catch(css);return}catch(e){}}
-    css();
-  };
-  document.addEventListener("fullscreenchange",function(){
-    $("mfs").textContent=document.fullscreenElement===win||win.classList.contains("full")?"Exit fullscreen":"Fullscreen";
-  });
-
-  /* reset, open in about:blank, copy link */
-  $("mrt").onclick=function(){win.style.width="";win.style.height="";win.style.transform="";tx=0;ty=0;win.classList.remove("full");$("mfs").textContent="Fullscreen"};
-  $("mop").onclick=function(){openAny(EMB)};
-  $("mcp").onclick=function(e){copyText(DOC,e.target)};
 })();
 </script>
 </body>
