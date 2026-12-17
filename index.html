@@ -1,3 +1,6 @@
+Here is your updated HTML with:
+ * The Game Library tab, <section id="library">, and its localStorage library logic removed.
+ * Proxy-related links grouped under School (alongside your existing GAMES and LINKS entries and other categorized links so nothing is lost).
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,21 +85,6 @@ details.ab li{margin-bottom:4px}
 .ctrl-list li:last-child{border-bottom:0}
 .kbd{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
 
-/* Game library & progress styles */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
-.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.stat-num{font-size:1.25rem;font-weight:800;color:var(--acc)}
-.prog-track{width:100%;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
-.prog-fill{height:100%;background:var(--acc);transition:width .2s ease}
-.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.8rem;background:var(--bg);border:1px solid var(--line);color:var(--text)}
-.status-badge{padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--bg)}
-.status-playing{border-color:var(--acc);color:var(--acc)}
-.status-completed{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
-.lib-inline-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-.lib-inline-bar input[type="range"]{flex:1 1 120px;accent-color:var(--acc);cursor:pointer;padding:0;border:0;background:transparent}
-.opt-box{margin-top:8px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-
 /* Appearance swatches & background preview */
 .color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .color-row label{min-width:130px;font-weight:600;font-size:.92rem}
@@ -135,7 +123,6 @@ details.ab li{margin-bottom:4px}
 <div id="app" class="hide">
   <nav id="nav">
     <button data-p="home" class="on">Home</button>
-    <button data-p="library">Game Library</button>
     <button data-p="games">Games</button>
     <button data-p="search">Search</button>
     <button data-p="links">Links</button>
@@ -155,7 +142,6 @@ details.ab li{margin-bottom:4px}
         <h3>About</h3>
         <ul>
           <li><b>Home</b> - quick overview and page info.</li>
-          <li><b>Game Library</b> - dedicated game library with custom options, save slots/notes, progress sliders, quick +/-10% steps, status/category filters, and persistent localStorage saving.</li>
           <li><b>Games</b> and <b>Links</b> - saved lists you can search, filter, add to, edit, copy, download, sync, or open in about:blank.</li>
           <li><b>Search</b> - browse and filter Games and Links to copy or open in about:blank, download a target, or launch any pasted link.</li>
           <li><b>Chat</b> - a shared room plus DMs, with optional profile picture, banner and bio.</li>
@@ -167,73 +153,13 @@ details.ab li{margin-bottom:4px}
         </ul>
         <h3>Updates</h3>
         <ul>
+          <li>Sorted proxy links under the <b>School</b> category and removed the game library section.</li>
           <li>Added second embedded Google Doc on top of the <b>Media</b> page with <b>Copy text</b> and <b>Copy link</b> options for both docs.</li>
-          <li>Added dedicated <b>Game Library</b> tab in the top navigation bar with saved progress, custom game options, save notes, and filtering.</li>
           <li>Added dynamic custom tab creation (`Make New Tabs`) and persistent color + background photo settings.</li>
           <li>Added Canvas Dashboard, CMS LaunchPad, Google Drive, Google Gmail, Google Docs, and Reset (E) presets with accurate icons.</li>
         </ul>
       </div>
     </details>
-  </section>
-
-  <!-- Dedicated Game Library section -->
-  <section id="library" class="pg hide">
-    <h1>Game Library</h1>
-
-    <div class="card">
-      <div class="stats-grid">
-        <div class="stat-box"><div class="stat-num" id="lib-total">0</div><div class="note">Total Games</div></div>
-        <div class="stat-box"><div class="stat-num" id="lib-playing">0</div><div class="note">Playing</div></div>
-        <div class="stat-box"><div class="stat-num" id="lib-completed">0</div><div class="note">Completed</div></div>
-        <div class="stat-box"><div class="stat-num" id="lib-avg">0%</div><div class="note">Avg Progress</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 style="font-size:1.05rem">Add / Edit Game &amp; Options</h2>
-      <div class="row">
-        <input id="ln" placeholder="Game Name">
-        <input id="ll" placeholder="Link / URL" inputmode="url">
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="lc" list="lcd" placeholder="Category / Tag (optional)"><datalist id="lcd"></datalist>
-        <select id="lstatus" aria-label="Status or Progress">
-          <option value="Backlog">Backlog</option>
-          <option value="Playing">Playing</option>
-          <option value="Completed">Completed</option>
-          <option value="On Hold">On Hold</option>
-          <option value="Dropped">Dropped</option>
-        </select>
-        <input id="lpct" type="number" min="0" max="100" placeholder="Progress % (0-100)" aria-label="Progress percentage">
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="ldiff" placeholder="Difficulty / Mode option (e.g. Hard, Casual, Co-op)">
-        <input id="lslot" placeholder="Save Slot / Checkpoint (e.g. Slot 1 - World 4)">
-        <input id="ltags" placeholder="Custom option tags (comma separated)">
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="lnotes" placeholder="Personal notes / save options / controls">
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button type="button" id="lsave">Save to Library</button>
-        <button type="button" class="g" id="lpaste">Paste Link</button>
-        <button type="button" class="g hide" id="lcancel">Cancel Edit</button>
-      </div>
-    </div>
-
-    <div class="row" style="margin-bottom:10px">
-      <input id="lq" type="search" placeholder="Search library by name, notes, save slot, or option tags..." autocomplete="off" aria-label="Search game library">
-      <select id="lsfilter" aria-label="Filter by status">
-        <option value="">All Statuses</option>
-        <option value="Backlog">Backlog</option>
-        <option value="Playing">Playing</option>
-        <option value="Completed">Completed</option>
-        <option value="On Hold">On Hold</option>
-        <option value="Dropped">Dropped</option>
-      </select>
-    </div>
-    <div class="row" id="lcfilter" style="margin-bottom:10px"></div>
-    <div id="lx"></div>
   </section>
 
   <section id="games" class="pg hide">
@@ -550,6 +476,133 @@ Shhh | Another minecraft | https://wasmarcade.com/minecraft
 Now gg | Blox | https://thewebsitesbridge.com/apps/a/19900/b.html
 Now gg | Blox | https://studyimages.com/
 Now gg | Blox | http://mathstutor.life
+Games | Duckmath | https://practice.gbrgend.dns.navy/
+Games | Duckmath | https://class-room.baselinux.net/
+Games | Duckmath | https://gbrgend.dns.navy/
+Games | Duckmath | https://vfbiewaenxc.erbilek.com.tr/
+Games | Duckmath | https://periodic-table.techmax.hk/
+Games | Duckmath | http://duck.5.rykisbetterthanluca.free.nf/
+Games | Duckmath | https://duck.classroomcommunity.com
+Games | Duckmath | https://duck.classroom-community.com
+Games | Duckmath | https://duck.classroom.onl
+Games | Duckmath | https://classroom.community
+Games | Duckmath | https://gratis.ro
+Games | Duckmath | https://duck.classroomgeometry.com
+Games | Duckmath | https://gamesforpi.com
+Games | Duckmath | https://duck.gameacademy.ro
+Games | Duckmath | https://povesti.ro
+Games | Duckmath | https://steam.gift
+Games | Duckmath | https://edysgames.com
+Games | Duckmath | https://creatii.ro
+Games | Duckmath | https://friv-2023.com
+Games | Duckmath | https://duck.freezenova.ai
+Games | Duckmath | https://freezenova.ro
+Games | Duckmath | https://gametube.io
+Games | Duckmath | https://freegames.onl
+Games | Duckmath | https://freemathstudy.com
+Games | Duckmath | https://duck.freezenova.chat
+Games | Duckmath | https://duck.forcez.io
+Games | Duckmath | https://play.duckmath.games
+Games | Duckmath | https://duckmathgames.com
+Games | Duckmath | https://duck.adoluxgames.com
+Games | Duckmath | https://duck.freezenova.blog
+Games | Duckmath | https://jocuripentrucopii.ro
+Games | Duckmath | https://lich.com
+Games | Duckmath | https://onlinegames.ro
+Games | Duckmath | https://duck.scienceunblocked.com
+Games | Duckmath | https://freezenova.net
+Games | Duckmath | https://duck.revenuegames.com
+Games | Duckmath | https://math.study.cadou.ro.cdn.cloudflare.net
+Games | Duckmath | https://duck.classroom.community.cdn.cloudflare.net
+Games | Duckmath | https://math.classroom.onl.cdn.cloudflare.net
+Games | Duckmath | https://mathlessons.b-cdn.net
+Games | Selenite | https://highschoolcalculus.centromariapolis.cl/
+Games | Selenite | https://mit-technology.comaschitech.com/
+Games | Selenite | https://akane-the-femboy.sangguru.id/
+Games | Selenite | https://study.englishbridalcouture.com/
+Games | Selenite | https://donate.remiosenifoundation.org/
+Games | Selenite | https://hihihihihihihihihihihihihihhihi.examprepare.help/
+Games | Selenite | https://learn.rossco.uk/
+Games | Selenite | https://french.jtlanguage.com/
+Games | Selenite | https://spanish.jtlanguage.com/
+Games | Selenite | https://textbooks.jtlanguage.com/
+Games | Selenite | https://tutorials.jtlanguage.com/
+Games | Selenite | https://worldwide.jtlanguage.com/
+Games | Selenite | https://computer-textbooks.eclipsecastellon.com/
+Games | Selenite | https://ecology-tutoring.eclipsecastellon.com/
+Games | Selenite | https://italian-textbook.eclipsecastellon.com/
+Games | Selenite | https://mathematics-lessons.eclipsecastellon.com/
+Games | Selenite | https://robotics-textbook.eclipsecastellon.com/
+Games | Selenite | https://pn.goodfox.com.br/
+Games | Selenite | https://science.naturalstatehollow.com/
+Games | Selenite | https://full.boxathome.net/
+Games | Selenite | https://studying.9x.at
+Games | Selenite | https://dgfv.easychargebatteries.com/
+Games | Selenite | https://selevseesa.gpu74.ru/
+Games | Selenite | https://vcsa.easycharge-batteries.com/
+Games | Selenite | https://nepal.greaternepal.con.np/
+Games | Selenite | https://chemistry.audio.jerkface/
+Games | Selenite | https://finance-calculator.monedital.cl/
+Games | Selenite | https://ap-chemistry.seba.cl/
+Games | Selenite | https://apcalculus.cmr.com.ar/
+Games | Selenite | https://highschooling.axsetubal.pt/
+Games | Selenite | https://offensive-asian.mysaol.com/
+Games | Selenite | https://highschoolcalculus.gyalsanglama.com.np/
+Games | Selenite | https://breadstart12a.vlad.md/
+Games | Selenite | http://theater.attending.wisdom.zoology.algebra.tt-engineering.bz/
+Games | Selenite | http://backpack.science.teacher.student.counselor.elefante.cl/
+Games | Selenite | http://spelling.extracurricular.history.algebra.anatomy.mine.bz/
+Games | Gn Math | https://copyparty.blahaj.dedyn.io/gn-math.html
+Games | Gn Math | https://sites.google.com/view/crazycats-gn-math/play
+Games | Gn Math | https://new-sandbox-program-9-17245499.codehs.me/
+Games | Gn Math | https://new-sandbox-program-8-17245465.codehs.me/
+Games | Gn Math | https://object-fighters-is-peak-17245571.codehs.me/
+Games | Gn Math | https://goob-17245597.codehs.me/
+Games | Gn Math | https://roblock-is-life-67-17245755.codehs.me/
+Games | Gn Math | https://mathlessonsproski-17246090.codehs.me/index.html
+Games | Gn Math | https://six-seven-five-five-17246203.codehs.me/index.html
+Games | Gn Math | https://funni-steam-web-17246226.codehs.me/index.html
+Games | Gn Math | https://ohio-apply-lat-17246212.codehs.me/index.html
+Games | Gn Math | https://github-guthib-17246489.codehs.me/
+Games | Gn Math | https://deer-club-17246500.codehs.me/
+Games | Gn Math | https://is-blud-einstein-17246524.codehs.me/
+Games | Gn Math | https://hi-17246585.codehs.me/
+Games | Gn Math | https://grandmanoob.codehs.me/
+Games | Gn Math | https://sethmightshoothimself.codehs.me/
+Games | Gn Math | https://pug-really-gatekeeping-public-methods.global.ssl.fastly.net/
+Games | Gn Math | https://blahaj.dedyn.io/gn.html
+Games | Gn Math | https://ccs0715.789888.xyz/
+Games | Gn Math | https://gn-math-t.github.io/
+Games | Gn Math | https://mrvaporwave25.github.io/breadkartextremecomingsoonquestionmark/
+Games | Gn Math | https://samsmathwork.strangled.net/
+Games | Vapor | https://login.ag-l.net/
+Games | Vapor | https://biology-homewok.b-cdn.net/
+Games | Vapor | https://script.google.com/macros/s/AKfycbxFgc6eMlC97epFZSuIWDjGvJ-q--hrqPJB_KrFIDazL1iKDfoosQ2w_5jWOxLMi5HndA/exec
+Games | Vapor | https://script.google.com/macros/s/AKfycby0904KOR73LkC1iymAOSjOpkLfuDLfvaTvICEgc78AsPofM4qn2e-3Y4UA_5prDTFhpQ/exec
+Games | Vapor | https://ixlwork.storage.googleapis.com/index.html
+Games | Vapor | https://lights-peed.space/
+Games | Vapor | https://hellothereworld.storage.googleapis.com/index.html
+Games | Vapor | https://ge-lao-shi.global.ssl.fastly.net/
+Games | Vapor | https://gelaoshi.global.ssl.fastly.net/
+Games | Vapor | https://igenuinelyneed.help/
+Games | Vapor | https://ohgodplease.help/
+Games | Vapor | https://vaperisveryeducational.dinprima.ro/
+Games | Vapor | https://1.dmvdriverseducation.org/
+Games | Vapor | https://ropav.dmvdriverseducation.org/
+Games | Vapor | https://vapor.ropavaporopav.cyou/
+Games | Vapor | https://vapor.dmvdriverseducation.org/
+Games | Vapor | https://vaporon.top.cdn.cloudflare.net/
+Games | Vapor | https://profile.relaxingco.cl/
+Games | Vapor | https://auth.relaxingco.cl/
+Games | Vapor | https://trucks.eemotors.uk/
+Games | Vapor | https://helpmecheckthisout.help/
+Games | Vapor | https://prism.global.ssl.fastly.net/
+Games | Vapor | https://wildcard.vaporized.help/
+Games | Vapor | https://wildcard.mtviewbaptist.org/
+Games | Vapor | https://welcome-to-learning.fredrikkivi.se/
+Games | Vapor | https://cheap.fursuits.savenowclub.com/
+Games | Vapor | https://rizzmas2025.marqenhotels.com/
+Games | Vapor | https://wow.education.cellophaneslinger.net/
 `;
 
 var LINKS = `
@@ -596,6 +649,582 @@ Gemini | Qanda | https://qanda.ai/en/search/
 Gemini | Writer | https://writer.com/#ask-writer
 Gemini | Chatgpt Bestim | https://chatgpt.bestim.org/
 Gemini | TalkAI | https://talkai.info/chat
+School | Hypertabs | https://quack-start.surge.sh/
+School | Hypertabs | https://spotty-hope.surge.sh/
+School | Hypertabs | https://wary-fan.surge.sh/
+School | Hypertabs | https://bashful-stretch.surge.sh/
+School | Hypertabs | https://decorous-mouth.surge.sh/
+School | Hypertabs | https://wiggly-owl.surge.sh/
+School | Hypertabs | https://bumpy-picture.surge.sh/
+School | Hypertabs | https://third-army.surge.sh/
+School | Hypertabs | https://best-dock.surge.sh/
+School | Rammerhead | https://play.jimmyqrg.com/
+School | Rammerhead | https://wiki.schooloqy.com/
+School | Rammerhead | https://play.schooloqy.com/
+School | Rammerhead | https://canyonsinstructer.e-m-a-i-l.org/
+School | Rammerhead | https://mathd.stegi-chorus.gr/
+School | Rammerhead | https://rc-1140.probac.cl/
+School | Rammerhead | https://rc-1140.martingrubinger.at/
+School | Rammerhead | https://mywholelife.screenclip.net/
+School | Rammerhead | https://nana.rammer.apirent.cl/
+School | Rammerhead | https://nana.rammer.boiso.ar/
+School | Rammerhead | https://ksd-resource.sababat.com/
+School | Rammerhead | https://nana.rammer.psgl.cl/
+School | Rammerhead | https://rammer.nana.rinet.ai/
+School | Rammerhead | https://areyousure.bostoncareercounselor.com/
+School | Rammerhead | https://frittledsocool.bostoncareercounselor.com/
+School | Rammerhead | https://thatswhattheywantyoutothink.bostoncareercounselor.com/
+School | Rammerhead | https://wecanbebees.primeflk.ch/
+School | Rammerhead | https://rammermyhammer.goteeem.com/
+School | Rammerhead | https://notdominospizzeria.fluxus.org/
+School | Rammerhead | https://rammerheadscience.dougtreadwell.com/
+School | Rammerhead | https://www.itrsa.env.lntxbox.com/
+School | Rammerhead | https://netanyahu-is-a-fucking-bitch.thevideobay.org/
+School | Rammerhead | https://diddy-tickled-me.golic.ch/
+School | Rammerhead | https://proxy461.shermanstuff.com/
+School | Rammerhead | https://ccsdk24.evolvica.md/
+School | Rammerhead | https://hi.dvlcube.com/
+School | Rammerhead | https://eliot-gave-me.1000pizzas.com/
+School | Rammerhead | https://rc-1140.germlab.ca/
+School | Rammerhead | https://papertutor.azseguros.cl/
+School | Rammerhead | https://rammer.nana.pca.inf.br/
+School | Rammerhead | https://rammer.nana.kls.inf.br/
+School | Rammerhead | https://rammer.nana.rokita.waw.pl/
+School | Rammerhead | https://rammer.nana.portalwebvillamercedes.gob.ar/
+School | Rammerhead | https://rammer.nana.ozisik.gen.tr/
+School | Rammerhead | https://rammer.nana.vpspure.cf/
+School | Rammerhead | https://saturn.tecnopoint.ru/
+School | Rammerhead | https://rummer.iei---trumpet-0003.dinprima.ro/
+School | Rammerhead | https://rummer.iei---trumpet-0005.dinprima.ro/
+School | Rammerhead | https://rummer.iei---trumpet-0004.dinprima.ro/
+School | Rammerhead | https://zucic.fit-tw.com/
+School | Rammerhead | https://rammer.nana.alienspeaking.com/
+School | Rammerhead | https://rammer.nana.animalscience.ir/
+School | Rammerhead | https://scrsa.spy.moe/
+School | Rammerhead | https://dontgoon.sanguine.space/
+School | Rammerhead | https://jmcookinginamctenmath.bastaff.ru/
+School | Rammerhead | https://rummer.iei---trumpet-0001.alyaf.com/
+School | Rammerhead | https://rummer.iei---trumpet-0002.alyaf.com/
+School | Rammerhead | https://rammer-nana.alyaf.com/
+School | Rammerhead | https://rammer.nana.9dejulio.gob.ar/
+School | Rammerhead | https://rammer.nana.winifreda.gob.ar/
+School | Interstellar | https://gointerstellar.app
+School | Interstellar | https://fake.bayworld.net/
+School | Interstellar | https://grandemass.goodfox.com.br/
+School | Interstellar | https://vcsa.infotechnology.com/
+School | Interstellar | https://subscribe.vcsa.aeroantenna.com/
+School | Interstellar | https://sub.vseesa.chinapoem.org/
+School | Interstellar | https://see.easycharge-batteries.com/
+School | Interstellar | https://learn.vcsa.superportret.ru/
+School | Interstellar | https://bookings.verandahotels.com/
+School | Interstellar | https://deltamath.itsourceccs.com/
+School | Interstellar | https://reading.undetected.lol/
+School | Interstellar | https://iuewkgfbvakludg.swanndvr.net
+School | Interstellar | https://studiolearngeo.estudioferrer.com
+School | Interstellar | https://keito.swanndvr.net
+School | Interstellar | https://learningmath.pages.dev/
+School | Interstellar | https://ifyoudontblockthisyouarethe.chillcrew.net/
+School | Interstellar | https://hbiew.ipv64.net/
+School | Interstellar | https://bhuosr.ipv64.net/
+School | Interstellar | https://ilpphgf.ipv64.net/
+School | Interstellar | https://sswrhjmn.ipv64.net/
+School | Interstellar | https://ftdtvj.ipv64.net/
+School | Interstellar | https://hbdkvhu.ipv64.net/
+School | Interstellar | https://bhuibv.ipv64.net/
+School | Interstellar | https://viggbsh.ipv64.net/
+School | Interstellar | https://bydcs.ipv64.net/
+School | Interstellar | https://kiohjbh.ipv64.net/
+School | Interstellar | https://fdfsvbh.ipv64.net/
+School | Interstellar | https://fvtcxryf.ipv64.net/
+School | Interstellar | https://gfr6dtyj.ipv64.net/
+School | Interstellar | https://miphgtct.ipv64.net/
+School | Interstellar | https://tgdru.ipv64.net/
+School | Interstellar | https://jjoiug.ipv64.net/
+School | Interstellar | https://ndcfuvr.ipv64.net/
+School | Interstellar | https://hbvofffr.ipv64.net/
+School | Interstellar | https://fvnvoeri.ipv64.net/
+School | Interstellar | https://dfddjn.ipv64.net/
+School | Interstellar | https://gfgsvhwgz.ipv64.net/
+School | Interstellar | https://niovf.ipv64.net/
+School | Interstellar | https://sfxhkbifd.ipv64.net/
+School | Interstellar | https://oapahs.ipv64.net/
+School | Interstellar | https://www.oapahs.ipv64.net/
+School | Interstellar | https://www.gvuiyhitcu.ipv64.net/
+School | Interstellar | https://interstellar.sevecom.com/
+School | DayDreamX | https://thoughts.forwardersoft.com/
+School | DayDreamX | https://thoughts.vm4construction.uk/
+School | DayDreamX | https://pondering.is-a.software.cdn.cloudflare.net/
+School | DayDreamX | https://thinks.is-a.software.cdn.cloudflare.net/
+School | DayDreamX | https://thinking.is-a.software.cdn.cloudflare.net/
+School | DayDreamX | https://trigonometery.is-a.software.cdn.cloudflare.net/
+School | DayDreamX | https://cdn.jsdelivr.net/gh/NightProxy/DD-Static/dist/index.svg
+School | Galaxy v6 | https://granit.granit-union.ru
+School | Galaxy v6 | https://green.greenmilesev.com
+School | Galaxy v6 | https://hand.hand-und-herz.at
+School | Galaxy v6 | https://hubert.hubretro.com
+School | Galaxy v6 | https://hyper.hypersas.com
+School | Galaxy v6 | https://image.imagenesmagenta.com
+School | Galaxy v6 | https://geography.indormost.ru
+School | Galaxy v6 | https://factory.bigbrotherfactory.com/
+School | Galaxy v6 | https://fondation.fondation-curling.ch/
+School | Galaxy v6 | https://gold.goldmanconsulting.com.au/
+School | Galaxy v6 | https://techno.tecnosilver.net/
+School | Galaxy v6 | https://algo.algodenada.com.ar/
+School | Galaxy v6 | https://cc.curlycraftworks.com/
+School | Galaxy v6 | https://japan2026fieldtrip.goon.hkmedal.com/
+School | Galaxy v6 | http://fullthinkingahead.edusci.nigelupchurch.com
+School | Galaxy v6 | https://food.gostiljerestoran.rs
+School | Galaxy v6 | https://tracks.empleosonora.gob.mx/onboarding/
+School | Galaxy v6 | https://projects.wanhuiarchitect.com/onboarding/
+School | Galaxy v6 | https://engine.tomaszu.com/onboarding/
+School | Lucide | https://pub-bc82e2ed41754dc4b80c6d83a173f04b.r2.dev/index.html#/
+School | Lucide | https://main.dh7legjxmt1f4.amplifyapp.com/
+School | Lucide | https://andrewdavidsonphotography.com/
+School | Lunar v2 | https://highschoolacademy.online/
+School | Lunar v2 | https://lunarphysics.adcsurkhet.org.np/
+School | Lunar v2 | https://data.physon.org.np/
+School | Lunar v2 | https://mushroomvita.blog/
+School | Lunar v2 | https://playernations.kelownaembroidery.ca/
+School | Lunar v2 | https://uoasman.lol/
+School | Quasar | https://check.infotechnology.com/
+School | Quasar | https://monitoring.gpu74.ru/
+School | Quasar | https://quasar.vcsa.superportret.ru/
+School | Quasar | https://science.willemvisser.co.za/
+School | Quasar | https://mathnotes.creographix.at/
+School | Quasar | https://hours.newlifesanctuarychurch.com/
+School | Quasar | https://p-nationontop.3bearconsulting.com
+School | Quasar | https://grandemass.danfarm.ru
+School | Quasar | https://ixlquiz.forkfront.com
+School | Quasar | https://lwciscoibos.p-nation.voyagin.ru/
+School | Quasar | https://schoolimprovementtips.com/
+School | Quasar | https://craftingwithmimi.com/
+School | LuminalOS | https://luminal.lol/
+School | LuminalOS | https://player-nation.bayworld.net/
+School | LuminalOS | https://playernation.goodfox.com.br/
+School | LuminalOS | https://iloveteachers.graphicon.org/
+School | Shadow v3 | https://signals.b-cdn.net/
+School | Shadow v3 | https://biologia.b-cdn.net/
+School | Shadow v3 | https://chorus.b-cdn.net/
+School | Shadow v3 | https://sciency.b-cdn.net/
+School | Shadow v3 | https://rainy.b-cdn.net/
+School | Shadow v3 | https://lunar.vcsa.gpu74.ru/
+School | Shadow v3 | https://electronic.easycharge-batteries.com/
+School | Shadow v3 | https://lunarwriting.laciudadcomotexto.cl/
+School | Shadow v3 | https://maxgeo.missiongreenway.org/
+School | Shadow v3 | https://megareading.missiongreenway.org/
+School | Shadow v3 | https://lunarcoding.missiongreenway.org/
+School | Shadow v3 | https://quickpoems.missiongreenway.org/
+School | Shadow v3 | https://brightcs.klccc.co.uk/
+School | Shadow v3 | https://deepscience.klccc.co.uk/
+School | Shadow v3 | https://prologic.klccc.co.uk/
+School | Shadow v3 | https://wisewriting.klccc.co.uk/
+School | Shadow v3 | https://stellarcs.klccc.co.uk/
+School | dogeub | https://buy.aeroantenna.com/
+School | dogeub | https://fontonwonton.github.io/
+School | dogeub | https://n.schoology.lat/
+School | dogeub | https://learn.vseesa.gpu74.ru/
+School | dogeub | https://listening.chinapoem.org/
+School | dogeub | https://canvas-lms.storage.googleapis.com/index.html
+School | dogeub | https://storage.googleapis.com/dogeub/index.html
+School | dogeub | https://storage.googleapis.com/instructure/index.html
+School | dogeub | https://storage.googleapis.com/educationate/index.html
+School | dogeub | https://storage.googleapis.com/canvas-lms/index.html
+School | Rosin | https://zones.echofx.com/
+School | Rosin | https://damn.echofx.com/
+School | Rosin | https://wslayer.echofx.com/
+School | Rosin | https://tornado.echofx.com/
+School | Rosin | https://hyper.echofx.com/
+School | Rosin | https://hotelchoosing.hotelconsuladoinn.com/
+School | Rosin | https://learnhotels.hotelconsuladoinn.com/
+School | Rosin | https://motel.hotelconsuladoinn.com/
+School | Rosin | https://quick-education.hotelconsuladoinn.com/
+School | Rosin | https://travelaround.hotelconsuladoinn.com/
+School | Noblocc | https://noblocc.com/
+School | Noblocc | https://noblocc.co.uk/
+School | Noblocc | https://noblocc.uk/
+School | Noblocc | https://noblo.cc/
+School | Noblocc | https://demo.au.144-217-77-9.plesk.page/
+School | Noblocc | https://cokezero.uk/
+School | Noblocc | https://vanillacoke.co.uk/
+School | Noblocc | https://octopusspaghetti.co.uk
+School | Noblocc | https://9862360916.co.uk
+School | Noblocc | https://megamind-keyboard.com
+School | Noblocc | https://vividdarkness.uk
+School | Twisted | https://whatlearning.dinprima.ro/
+School | Twisted | https://wasd.highdesertcoders.com/
+School | Twisted | https://wasd.hotelconsuladoinn.com/
+School | Twisted | https://biology-tutors.riesgocrediticio.com/
+School | Twisted | https://college.vandrekalenderen.dk/
+School | Twisted | https://elop.kora.cl/
+School | Twisted | https://i-love-frogs-and.minecraft.pe/
+School | Twisted | https://www.securly.com.chickenkiller.com/
+Media | Norepted | https://norepted.netlify.app/
+Media | Norepted | https://norepted-delta.vercel.app/
+Media | Norepted | https://norepted.playcode.io/
+Media | Norepted | https://gzhhqm.csb.app/
+Media | Norepted | https://sites.google.com/view/n0repted/home
+Media | Norepted | https://codepen.io/weaF_z/full/RwJVywE
+Media | Norepted | https://wea-f.github.io/Norepted/
+Media | Infamous | https://st-math.b-cdn.net/
+Media | Infamous | https://gmail-google.b-cdn.net/
+Media | Infamous | https://google-doc.b-cdn.net/
+All-in-ones | Utopia | https://utopia.remiosenifoundation.org/
+All-in-ones | Utopia | https://hdfrbhufnsuef.eadfasfodhidaghfc.eahydoasduy.twilightparadox.com/
+All-in-ones | Utopia | https://qowerschool.com/
+All-in-ones | Utopia | https://xn--unup4y.baselinux.net/
+All-in-ones | Utopia | https://grandemass.rdddo.ru/
+All-in-ones | Utopia | https://1234589turtlepotato.strangled.net/
+All-in-ones | Utopia | https://doingthsforfunandcuzschoolisboring.ignorelist.com/
+All-in-ones | Utopia | https://diddyscoming.ignorelist.com/
+All-in-ones | Utopia | https://kampag1.mooo.com/
+All-in-ones | Utopia | https://learningcreativethinking.crabdance.com/
+All-in-ones | Utopia | https://kampag.canadianlocomotivelogistics.ca/
+All-in-ones | Utopia | https://hello12345.qvd.com.br/
+All-in-ones | Utopia | https://everywhere.girl.place/
+All-in-ones | Utopia | https://cool.wikilegia.org/
+All-in-ones | Utopia | https://wikilegia.mooo.com/
+All-in-ones | Utopia | https://girl.place.chickenkiller.com/
+All-in-ones | Utopia | https://wheresyourmoney.gatewayjobs.com.np/
+All-in-ones | Utopia | https://harshsmellsliketoes.fundacioncidea.org.ar/
+All-in-ones | Utopia | https://jacobcheeseman.fundacioncidea.org.ar/
+All-in-ones | Utopia | https://classroomgoogle.chickenkiller.com/
+All-in-ones | Utopia | https://classroom.google.twilightparadox.com/
+All-in-ones | Utopia | https://mathgeometryalgebralearning.twilightparadox.com/
+All-in-ones | Utopia | https://helloworld121.chickenkiller.com/
+All-in-ones | Utopia | https://securley.patelmortgage.com/
+All-in-ones | Utopia | https://shoolikedimnatoqourus.aiq-test.ru/
+All-in-ones | Utopia | https://lookat.serviciosit.com.ar/
+All-in-ones | Utopia | https://ultramatheducation.raspberryip.com/
+All-in-ones | Utopia | https://trade.my.texmotive.com/
+All-in-ones | Utopia | https://kahoot67.webs.vc/
+All-in-ones | Truffled | https://educational.radissontucson.com/
+All-in-ones | Truffled | https://town.charlestonwvhotel.com/
+All-in-ones | Truffled | https://vacation.briaquaticcabinets.com/
+All-in-ones | Truffled | https://eggmanmasterplan.comtek.com.ar/
+All-in-ones | Truffled | https://school.metropolitanstaffingsolutions.com
+All-in-ones | Truffled | https://babybee.tcogpcal.org/
+All-in-ones | Truffled | https://educateandlearnallabout.sciencevictory.com/
+All-in-ones | Truffled | https://educationandlearnabout.sciencevictory.com/
+All-in-ones | Truffled | https://geteducatedandlearnabout.sciencevictory.com/
+All-in-ones | Truffled | https://learnandeducationabout.sciencevictory.com/
+All-in-ones | Truffled | https://educateandlearn.sciencevictory.com/
+All-in-ones | Truffled | https://learnabouthardadvanced.imaginelearningmath.com/
+All-in-ones | Truffled | https://educationandfunlearningabout.imaginelearningmath.com/
+All-in-ones | Truffled | https://thinkingandlearning.imaginelearningmath.com/
+All-in-ones | Truffled | https://learningandeducationmath.imaginelearningmath.com/
+All-in-ones | Truffled | https://learn.highdesertcoders.com/
+All-in-ones | Truffled | https://learnhard.sciencevictory.com/
+All-in-ones | Truffled | https://learning.sciencevictory.com/
+All-in-ones | Truffled | https://learningallabout.sciencevictory.com/
+All-in-ones | Truffled | https://learnabout.sciencevictory.com/
+All-in-ones | Truffled | https://learnaboutpotatoes.imaginelearningmath.com/
+All-in-ones | Truffled | https://learnscienceforfree.sciencevictory.com/
+All-in-ones | Truffled | https://hardmathproblems.imaginelearningmath.com/
+All-in-ones | Truffled | https://school.metropolitanstaffingsolutions.com/
+All-in-ones | Truffled | https://two.thousand.one.hundred.sixty.seven.days.dimitriecantemir.ro/
+All-in-ones | Truffled | https://bostoncollegeoftech.tvjumbleanswers.com/
+All-in-ones | Truffled | https://world-peace-volunteerformath.installgentoo.com/
+All-in-ones | Truffled | https://mathsacademy.uk/
+All-in-ones | Truffled | https://siuebfhsi9eufbevyueyfi23bhf9273gbf-awiufabgyibgsuydwadwaferghaw.metropolitanstaffingsolutions.com/
+All-in-ones | Truffled | https://wign9bf2q3902-q3hrf9qba8f-9312awiydvawudauwhnbguy12febvf71239vf.thepresenttraveller.com/
+All-in-ones | Truffled | https://fizzlams.snbs.dk/
+All-in-ones | Truffled | https://fizzylams.skills-sims.com/
+All-in-ones | Truffled | https://0www.au.imaeatyourfatmoter.205.209.125.106.nip.io/
+All-in-ones | Truffled | https://www.securly.com.intelligentscada.com/
+All-in-ones | Truffled | https://www.securly.com.fixbigoil.com/
+All-in-ones | Truffled | https://www.securly.com.ermestel.com/
+All-in-ones | Truffled | https://www.securly.com.phi-taiwan.com/
+All-in-ones | Truffled | https://www.securly.com.northbangkokfc.com/
+All-in-ones | Truffled | https://prealgebra-sandwichmaker.palypro.com/
+All-in-ones | Truffled | https://whale.goto.com.np/
+All-in-ones | Truffled | https://truf.the-nest.at/
+All-in-ones | Truffled | https://truf.hermandadesvaldeolmos.org/
+All-in-ones | Truffled | https://truf.antispeciesism.org/
+All-in-ones | Truffled | https://russian.engineer.english.languagearts.sophiemaslowski.com/
+All-in-ones | Truffled | https://truf.connected-dx.com/
+All-in-ones | Truffled | https://truf.kshealthjobs.net/
+All-in-ones | Truffled | https://truf.metropolitanstaffingsolutions.com/
+All-in-ones | Truffled | https://truf.remiosenifoundation.org/
+All-in-ones | Truffled | https://truf.ghadirfoods.com/
+All-in-ones | Truffled | https://damianbdayparty.bradyblood.com/
+All-in-ones | Truffled | https://learningcomesfirst.madhavkhanal.com.np/
+All-in-ones | Truffled | https://tuffle.infotechnology.com/
+All-in-ones | Truffled | https://nahidontneed.help/
+All-in-ones | Truffled | https://byodisthebest.hobbygame.dev/
+All-in-ones | Truffled | https://damianbdayparty.bradyblood.com
+All-in-ones | Truffled | https://iubg8iwfuebnfiuwebfiwuebfwiewfiobgryi8gb2873fh-12397g8f7gfsefhj.bestprogramsforkids.com/
+All-in-ones | Truffled | https://truffled-bibisi.b-cdn.net/
+All-in-ones | Space | https://area.forwardersoft.com/
+All-in-ones | Space | https://area.vm4construction.uk/
+All-in-ones | Space | https://planets.is-a.software.cdn.cloudflare.net/
+All-in-ones | Space | https://earth.is-a.software.cdn.cloudflare.net/
+All-in-ones | Space | https://area.is-a.software.cdn.cloudflare.net/
+All-in-ones | Space | https://matter.is-a.software.cdn.cloudflare.net/
+All-in-ones | Space | https://study-with.b-cdn.net/
+All-in-ones | Endis | https://ac371r8r.ajh.quest.cdn.cloudflare.net/
+All-in-ones | Endis | https://abilene.lunoluno.org/
+All-in-ones | Endis | https://admin.admin.au.hehe.ajh.boats.cdn.cloudflare.net/
+All-in-ones | Endis | https://admin.admin.45.hehe.ajh.boats/
+All-in-ones | Endis | https://5fqlb77v.tokeslaszlo.ro/
+All-in-ones | Endis | https://admin.45.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.52.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.45.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.dev.en.52.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.ee.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.htttps.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.www.wwwdev.www.https.hehe.ajh.boats/
+All-in-ones | Endis | https://admin.test.wwwhtttps.hehe.ajh.boats/
+All-in-ones | Endis | https://dashboardd.baselinux.net/
+All-in-ones | Endis | https://coltonhi.lunoluno.org/
+All-in-ones | Endis | https://admin.6921.144-217-77-9.plesk.page/
+All-in-ones | Endis | https://admin.dev.classroom.hehe.ajh.boats/
+All-in-ones | Endis | https://chrislinks.chickenkiller.com/
+All-in-ones | Endis | https://classroom.reformdecor.org/
+All-in-ones | Study Hub | https://healthislife.peperepara.com/
+All-in-ones | Study Hub | https://charts.xuchenart.com/
+All-in-ones | Study Hub | https://magazine.bitmagazin.com/
+All-in-ones | Study Hub | https://lanschool.thenme.net/
+All-in-ones | Study Hub | https://cooking.vipinsagar.net/
+All-in-ones | Study Hub | https://termsofuse.imagetemplate.com/
+All-in-ones | Study Hub | https://geometry.math.campus.teacher.writing.lang.hm/
+All-in-ones | Study Hub | https://highschoolteacher.reasonman.com/
+All-in-ones | Study Hub | https://findme.xenopoem.com/
+All-in-ones | Study Hub | https://whatever.ma-dang.com/
+All-in-ones | Study Hub | https://pictures.selugallery.com.np/
+All-in-ones | Study Hub | https://houses.epusara.com/
+All-in-ones | Study Hub | https://asap.g-osap.com/
+All-in-ones | Study Hub | https://rooms.marqenhotels.com/
+All-in-ones | VOID | https://kym.sulevkivastik.ee/?/
+All-in-ones | VOID | https://qjqkq.reasonman.com/?/
+All-in-ones | VOID | https://esolr.imagetemplate.com/?/
+All-in-ones | VOID | https://rsfe.sexualidadesrosario.com.ar/?/
+All-in-ones | VOID | https://omafr.pjfox.xyz/?/
+All-in-ones | VOID | https://wccp.portalwebvillamercedes.gob.ar/?/
+All-in-ones | VOID | https://acr.moldeo.org/?/
+All-in-ones | VOID | https://odz.dpo.co.id/?/
+All-in-ones | VOID | https://czq.lang.hm/?/
+All-in-ones | VOID | https://fly.ovie.gob.mx/?/
+All-in-ones | VOID | https://learnagriculture.danfarm.ru/
+All-in-ones | VOID | https://boardofeducation.xn--s6-kta.si/
+All-in-ones | TGLSC | https://aerospace.solarorbit.webs.vc/
+All-in-ones | TGLSC | https://experiments.nasa.casadotricolor.com.br/
+All-in-ones | TGLSC | https://ixl.host.safe.delystigemusikanter.com/
+All-in-ones | TGLSC | https://science.rules.sgigestion.com/
+All-in-ones | TGLSC | https://tglsceducation.nanobit.org/
+All-in-ones | TGLSC | https://auto.dinprima.ro/
+All-in-ones | Awperator | https://useawp.developer.li/
+All-in-ones | Awperator | https://useawp.net/
+All-in-ones | Awperator | https://useawp.org/
+All-in-ones | Awperator | https://awp.today/
+All-in-ones | Awperator | https://awp.mom/
+All-in-ones | Awperator | https://kys.wiki/
+All-in-ones | Awperator | https://uwu.delivery/
+All-in-ones | Awperator | https://teto.one/
+All-in-ones | Awperator | https://67.legal/
+All-in-ones | Awperator | https://crayon.pw/
+All-in-ones | Awperator | https://cdn.putnamcityschools.help/
+All-in-ones | Awperator | https://classlink.moberlyspartans.net/
+All-in-ones | Awperator | https://awpispeak.cfd/
+All-in-ones | Awperator | https://history-of.putnam.city/
+All-in-ones | Awperator | https://paw.national-birdshow.com/
+All-in-ones | Awperator | https://awp.salavat.ru/
+All-in-ones | Awperator | https://api.stoke-weather.co.uk/
+All-in-ones | Awperator | https://register.direct-inn.com/
+All-in-ones | Awperator | https://paw.roadrunners.ca/
+All-in-ones | Fern | https://motor-cycle-part.org/
+All-in-ones | Fern | https://d1w7oj52hl4x53.cloudfront.net/
+All-in-ones | Fern | https://blackpeoplehistory.latinliturgy.com/.
+All-in-ones | Fern | https://pooooof.latinliturgy.com/
+All-in-ones | Fern | https://silvervalethegoat.graphicon.ru/
+All-in-ones | Fern | https://shdjdgdhsidhwfs.graphicon.ru/
+All-in-ones | Fern | https://fweeeeeeeethegoat.graphicon.ru/
+All-in-ones | Fern | https://fwe.graphicon.ru/
+All-in-ones | Fern | https://trucetonight.sentinet.co.za/
+All-in-ones | Fern | https://akanethegoat.sentinet.co.za/
+All-in-ones | Fern | https://fernfr.sentinet.co.za/
+All-in-ones | Fern | https://desmosclassroomtpday.sentinet.co.za/
+All-in-ones | Fern | https://studentfr.sentinet.co.za/
+All-in-ones | Fern | https://studyhall.graphicon.ru/
+All-in-ones | Fern | https://sfasoftballcamps.com/
+All-in-ones | Fern | https://scrapbooking-directory.com/
+All-in-ones | Fern | https://msbabkiesclass.com/
+All-in-ones | Fern | https://stanfordtechnologydegrees.infotechnology.com/
+All-in-ones | Fern | https://ketteringuniversity.infotechnology.com/
+All-in-ones | Fern | https://apple1.willemvisser.co.za/
+All-in-ones | Fern | https://studyhalls.infotechnology.com/
+All-in-ones | Fern | https://thereapper.infotechnology.com/
+All-in-ones | Fern | https://securlysettings.latinliturgy.com/
+All-in-ones | Fern | https://blackpeoplehistory.latinliturgy.com/
+All-in-ones | Fern | https://storage.googleapis.com/fernisbest/index.html
+All-in-ones | Fern | https://talesfiction.com
+All-in-ones | Fern | https://supermath.site
+All-in-ones | Fern | https://hakoda.wtf
+All-in-ones | Fern | https://siftfilter.com
+All-in-ones | Fern | https://3e3c.org
+All-in-ones | Fern | https://literacyadventures.com
+All-in-ones | Fern | https://mrspechan.com
+All-in-ones | Fern | https://creativefish.org
+All-in-ones | Fern | https://f2fenglish.org/
+All-in-ones | Fern | https://iqia.org/
+All-in-ones | Fern | https://brooklyndancefestival.org/
+All-in-ones | Fern | https://buildmyplays.org/
+All-in-ones | Fern | https://canvasbackpackstore.com/
+All-in-ones | Fern | https://christianunityfellowship.com/
+All-in-ones | Fern | https://thephysedexpress.com/
+All-in-ones | Fern | https://superrunning.net/
+All-in-ones | Fern | https://church-of-acts.org
+All-in-ones | Fern | https://investcollegiate.org/
+All-in-ones | Fern | https://lakecountrybiblechurch.org/
+All-in-ones | Fern | https://life-in-motion.org
+All-in-ones | Fern | https://ps279.org
+All-in-ones | Fern | https://centexvolleyball.org
+All-in-ones | Velera | https://cfisd.mathforkids.buzz/
+All-in-ones | Velera | https://aisd.mathforkids.buzz/
+All-in-ones | Velera | https://science.mathforkids.buzz/
+All-in-ones | Velera | https://minoritymath.buzz/
+All-in-ones | Velera | https://ilovelittlekids.buzz/
+All-in-ones | Velera | https://velara.buzz/
+All-in-ones | Velera | https://velara.cc/
+All-in-ones | Velera | https://sunsett.icu/
+All-in-ones | Velera | https://sunsett.cc/
+All-in-ones | Velera | https://gyattmath.buzz/
+All-in-ones | Boredom | https://f.freetls.fastly.net/
+All-in-ones | Boredom | https://mikumovieispeak.global.ssl.fastly.net/
+All-in-ones | Boredom | https://academi.edu.pl.cdn.cloudflare.net/
+All-in-ones | Boredom | https://admin.v2202508297531378155.powersrv.de/
+All-in-ones | Boredom | https://cool67.allisons.org/
+All-in-ones | Boredom | https://bobbyrizz2.canadianlocomotivelogistics.ca/
+All-in-ones | Boredom | https://boredomss.a.ssl.fastly.net/
+All-in-ones | Boredom | https://wearerhebeat9e48373.knowhowit.com.au/
+All-in-ones | Boredom | https://apis.quiz.courses/
+All-in-ones | Boredom | https://imboring.bostoncareercounselor.com/
+All-in-ones | Boredom | https://l.global.ssl.fastly.net/
+All-in-ones | Boredom | https://manually-relaxed-alien.global.ssl.fastly.net/
+All-in-ones | Boredom | https://v2202508297531378155.powersrv.de/
+All-in-ones | Boredom | https://ali-in-a-new-dress.global.ssl.fastly.net/
+All-in-ones | Boredom | https://boredonasndkf.global.ssl.fastly.net/
+All-in-ones | Overcloaked | https://instant.unibutton.com/
+All-in-ones | Overcloaked | https://new.willemvisser.co.za/
+All-in-ones | Overcloaked | https://powers.superportret.ru/
+All-in-ones | Overcloaked | https://over.sulevkivastik.ee/
+All-in-ones | Overcloaked | https://classes.psychology48.com/
+All-in-ones | Overcloaked | https://shop.patf.net/
+All-in-ones | Overcloaked | https://t5z2pdf8.beanweb.qzz.io/
+All-in-ones | Overcloaked | https://playernation.superportret.ru/
+All-in-ones | Overcloaked | https://oz96krcc.beanweb.qzz.io.cdn.cloudflare.net/
+All-in-ones | Overcloaked | https://overcloaked.vcsa.creographix.at/
+All-in-ones | Overcloaked | https://eyd7pydh.beanweb.qzz.io.cdn.cloudflare.net/
+All-in-ones | Overcloaked | https://stats.graphicon.ru/
+All-in-ones | Overcloaked | https://ugyjfbsdrtghbfvxdrgtf.dfgvbhgfcvb.bonded-game.com/
+All-in-ones | Overcloaked | https://uytjhuyghbjkuiyhbjku.fghvhbvghjgj.bonded-game.com/
+All-in-ones | Overcloaked | https://vcsefghfhreesgfdf.dfgrdcfhfgfds.bonded-game.com/
+All-in-ones | Overcloaked | https://iopsfwjrklewrdf.xcvjklesdfewf.dingsheng-yule.com/
+All-in-ones | Overcloaked | https://oijkmuiojk.yhujnmok.dingsheng-yule.com/
+All-in-ones | Overcloaked | https://ugyjfbsdrtghbfvxdrgtf.dfgvbhgfcvb.bonded-game.com
+All-in-ones | Overcloaked | https://uytjhuyghbjkuiyhbjku.fghvhbvghjgj.bonded-game.com
+All-in-ones | Overcloaked | https://vcsefghfhreesgfdf.dfgrdcfhfgfds.bonded-game.com
+All-in-ones | Petezah | https://cdn.jsdelivr.net/gh/pineapple-petezah/homework/main.svg
+All-in-ones | Petezah | https://zxgzmbkfogafegoaenus.supabase.co/storage/v1/object/public/test/PETEZAH/main.svg
+All-in-ones | Waves | https://vcsa.goodrichweb.com/
+All-in-ones | Waves | https://playernation.blackonstuff.com/
+All-in-ones | Reds exploit corner | https://rec.vcsa.creographix.at/
+All-in-ones | Reds exploit corner | https://buy.patf.net/
+All-in-ones | Reds exploit corner | https://health.psychology48.com/
+All-in-ones | Reds exploit corner | https://wondering.superportret.ru/
+All-in-ones | Reds exploit corner | https://learnvcsa.unibutton.com/
+All-in-ones | Reds exploit corner | https://happy.creographix.at/
+All-in-ones | Reds exploit corner | https://healthy.graphicon.org/
+All-in-ones | Unsorted Games and Proxies | https://pizagame.com/
+All-in-ones | Unsorted Games and Proxies | https://pizagame.pages.dev/
+All-in-ones | Unsorted Games and Proxies | https://kripticedition2.neocities.org/
+All-in-ones | Unsorted Games and Proxies | https://kriptic-edition-3-0.vercel.app/
+All-in-ones | Unsorted Games and Proxies | https://d11jzht7mj96rr.cloudfront.net/
+All-in-ones | Unsorted Games and Proxies | https://gold-static.pages.dev/
+All-in-ones | Unsorted Games and Proxies | https://quiz-25.org/
+All-in-ones | Unsorted Games and Proxies | https://test-60.pro/
+All-in-ones | Unsorted Games and Proxies | https://edu1.lol/
+All-in-ones | Unsorted Games and Proxies | https://learnaboutbillclinton.bisblick.org/#home
+All-in-ones | Unsorted Games and Proxies | https://aphistorytutoring.bisblick.org/#home
+AI | AI and Homework Solvers | https://deepai.org/chat
+AI | AI and Homework Solvers | https://you.com
+AI | AI and Homework Solvers | https://chat-gpt.org
+AI | AI and Homework Solvers | https://gemini.google.com/
+AI | AI and Homework Solvers | https://simsimi.com/
+AI | AI and Homework Solvers | https://www.perplexity.ai/
+AI | AI and Homework Solvers | https://writer.com/#ask-writer
+AI | AI and Homework Solvers | https://claude.ai/
+AI | AI and Homework Solvers | https://computer.com/
+AI | AI and Homework Solvers | https://sdk.vercel.ai/
+AI | AI and Homework Solvers | https://copilot.microsoft.com/?showconv=1
+AI | AI and Homework Solvers | https://tutorly.ai/
+AI | AI and Homework Solvers | https://qrcode-ai.com/
+AI | Google AI Mode | https://google.com
+AI | Google AI Mode (alt) | https://google.hk
+AI | ChatGPT clones | https://talkai.info/chat
+AI | Sign up AI | https://app.codegpt.co/
+AI | Sign up AI | https://quizlet.com/qchat
+AI | Sign up AI | https://www.hypotenuse.ai/ai-chat
+AI | Sign up AI | https://chat.kuki.ai/createaccount
+AI | Sign up AI | https://my.replika.com/signup
+AI | Sign up AI | https://www.jasper.ai/chat
+AI | Sign up AI | https://poe.com/login
+AI | AI & Plagiarism Checker | https://www.zerogpt.com/
+AI | AI & Plagiarism Checker | https://writer.com/ai-content-detector/
+AI | AI & Plagiarism Checker | https://quillbot.com/
+AI | Homework Solvers | https://www.symbolab.com/solver
+AI | Homework Solvers | https://www.mathway.com/Algebra
+AI | Homework Solvers | https://www.geogebra.org/solver
+AI | Homework Solvers | https://cameramath.com/mathsolver
+AI | Homework Solvers | https://mathforyou.net/en/online/
+AI | Homework Solvers | https://www.tiger-algebra.com/
+AI | Homework Solvers | https://quickmath.com/solve/
+AI | Homework Solvers | https://www.wolframalpha.com/
+AI | Homework Solvers | https://mathsolver.microsoft.com/
+Other Resources | Proxy Discord Servers | https://discord.gg/interstellar
+Other Resources | Proxy Discord Servers | https://discord.gg/unblock
+Other Resources | Proxy Discord Servers | https://discord.gg/xi
+Other Resources | Proxy Discord Servers | https://discord.gg/VNT4E7gN5Y
+Other Resources | Proxy Discord Servers | https://discord.gg/desmos
+Other Resources | Proxy Discord Servers | https://discord.gg/kazwire
+Other Resources | Proxy Discord Servers | https://discord.gg/hFZC5cgsmq
+Other Resources | Proxy Discord Servers | https://discord.gg/nowgg
+Other Resources | Proxy Discord Servers | https://discord.gg/unblocking
+Other Resources | Proxy Discord Servers | https://discord.gg/aluminum
+Other Resources | Proxy Discord Servers | https://discord.gg/g6aHY2Ufhx
+Other Resources | Proxy Discord Servers | https://discord.gg/goshadow
+Other Resources | Proxy Discord Servers | https://discord.gg/54hdX74Dpq
+Other Resources | Proxy Discord Servers | https://discord.gg/snorlax-s-cave-1107344487958724681
+Other Resources | Proxy Discord Servers | https://discord.gg/NGqUsuTd2M
+Other Resources | Proxy Discord Servers | https://discord.gg/rqBgxP9Gnj
+Other Resources | Proxy Discord Servers | https://discord.gg/sSWRxaHhvA
+Other Resources | Proxy Discord Servers | https://discord.gg/DyaVHTxng4
+Other Resources | Proxy Discord Servers | https://discord.gg/GPFwfVNEhn
+Other Resources | Proxy Discord Servers | https://discord.com/invite/2xtRtawncs
+Other Resources | Proxy Discord Servers | https://discord.gg/Gv4rVt2SJp
+Other Resources | Proxy Discord Servers | https://discord.gg/m9TMXycM3n
+Other Resources | Other Lists | https://bio.link/scrip
+Other Resources | Other Lists | https://bio.link/fuhnny
+Other Resources | Other Lists | https://twigs-utilities.github.io/Pr0x1es.html
+Other Resources | Other Lists | https://docs.google.com/document/d/1BkBoYlJm47LXQ7fnZG3dtyU8I6RTYKgjO8Is6DBiBhI/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1Kg6Uuspd1LBNAS_rLKCLVefSXvxjh3VwcUjB3zmSRog/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1fybE49es_jt61A4SxWOmX1RQSJulSYjxwZNsHkl72W8/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1NLl3X_RuvMlCDHfzKcB2LLIL2fD2vZ0M6Yzfg2V-D0o/preview
+Other Resources | Other Lists | https://docs.google.com/document/d/1R_Rifi41XLgtTFCve8g5-2ugAEnOcDT5XB1_G5ykVag/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1AwSTQ3l6Oy_l4I-ABgbrkS1oSAPuZPwgKZNFDvEx4FU/edit?tab=t.0
+Other Resources | Other Lists | https://docs.google.com/document/d/1gVp7hkkGC5JQx1w7k50f2TH9KQXLcsf48Z7q9NzPlaQ/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/19KXP8kas7xgHeJ_lq7d93XkO4OX8SbEuU-owUbxVNHs/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1WJ-cHDVRuL3JiH-yQinvO7MIDac7v1-Py0NnQ_2eVGY/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1dfi8pI2j9g2yipPuQ3Ed1Aibq_WkDQLLGA2VR4l1c8A/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1I-5J5pqc16iXNPGV8AJcTKWbK8iIBAKE57wX6n1ah5Y/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1VaZOMeIc3mB73Eowg7YxvyDPEwKTvCrx1001aAXT_gU/edit?usp=sharing
+Other Resources | Other Lists | https://docs.google.com/document/d/1jK_YbLswr_zDIvlkaAdS8U1R_dhIzA4J1J09xbrHgGQ/edit
+Other Resources | Other Lists | https://docs.google.com/document/d/1Q5V1AgsoS2hbCvQJ7RmDzx4ZRIaiGRLLhjkhOrjJqLc/edit?usp=sharing
+Other Resources | Other Lists | https://docs.google.com/document/d/1fy1MAH28pFFrxDkOCEnhKWVl74-mtFA4ZBMoF7OQAm0/edit#heading=h.lzsxfhaz0cl8
+Other Resources | Other Lists | https://iogames.forum/t/list-of-all-the-working-unbl0cked-pr0xies-for-school-dec-2023/14464
+Other Resources | Other Lists | https://haleyschool.com/new-links
+Other Resources | Other Lists | https://github.com/Salty-Coder/Unblocked-Sites
+Other Resources | Other Lists | https://github.com/pri3sts/unblockedbrowsers/blob/main/main
+Other Resources | Other Lists | https://benrogo.net/linkies
 `;
 /* ===================================================== */
 
@@ -939,7 +1568,6 @@ function showSite(){
   toast();
   initTabPage();
   renderCustomTabs();
-  renderLibrary();
   renderSearchList();
 }
 $("f").addEventListener("keydown",function(e){
@@ -952,7 +1580,7 @@ $("f").addEventListener("keydown",function(e){
 /* =====================================================
    NAVIGATION & DYNAMIC CUSTOM TABS
    ===================================================== */
-var BASE_PAGES=["home","library","games","search","links","chat","music","watch","media","settings"];
+var BASE_PAGES=["home","games","search","links","chat","music","watch","media","settings"];
 
 function getCustomTabs(){
   return ls("user_custom_tabs")||[];
@@ -970,7 +1598,6 @@ function go(p){
     if(el)el.classList.toggle("hide",x!==p);
   });
   [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.p===p)});
-  if(p==="library")renderLibrary();
   if(p==="search")renderSearchList();
   if(p==="settings"){syncTabControls();syncAppearanceUI();renderCustomTabsManager()}
 }
@@ -1186,322 +1813,6 @@ function downloadTarget(rawUrl,label,btn){
 $("bns").onclick=function(){openAny(INTERSTELLAR)};
 
 /* =====================================================
-   DEDICATED GAME LIBRARY (game_library_v1)
-   ===================================================== */
-var LIB_KEY="game_library_v1";
-var libEditId="";
-var libCatFilter="";
-
-function getLibraryItems(){
-  return ls(LIB_KEY)||[];
-}
-function setLibraryItems(list){
-  ls(LIB_KEY,list);
-}
-function normalizeLibEntry(raw){
-  return {
-    id:raw.id||("lib_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)),
-    name:String(raw.name||"").trim(),
-    url:String(raw.url||"").trim(),
-    category:String(raw.category||"General").trim()||"General",
-    status:raw.status||"Backlog",
-    progress:Math.max(0,Math.min(100,Number(raw.progress)||0)),
-    difficulty:String(raw.difficulty||"").trim(),
-    saveSlot:String(raw.saveSlot||"").trim(),
-    tags:Array.isArray(raw.tags)?raw.tags:String(raw.tags||"").split(",").map(function(x){return x.trim()}).filter(Boolean),
-    notes:String(raw.notes||"").trim(),
-    sessions:Number(raw.sessions)||0,
-    lastPlayed:raw.lastPlayed||""
-  };
-}
-
-function resetLibForm(){
-  libEditId="";
-  if($("ln"))$("ln").value="";
-  if($("ll"))$("ll").value="";
-  if($("lc"))$("lc").value="";
-  if($("lstatus"))$("lstatus").value="Backlog";
-  if($("lpct"))$("lpct").value="";
-  if($("ldiff"))$("ldiff").value="";
-  if($("lslot"))$("lslot").value="";
-  if($("ltags"))$("ltags").value="";
-  if($("lnotes"))$("lnotes").value="";
-  if($("lsave"))$("lsave").textContent="Save to Library";
-  if($("lcancel"))$("lcancel").classList.add("hide");
-}
-
-function updateLibItemById(id,patch){
-  var list=getLibraryItems();
-  var idx=list.findIndex(function(x){return x.id===id});
-  if(idx<0)return null;
-  var next=Object.assign({},list[idx],patch||{});
-  next.progress=Math.max(0,Math.min(100,Number(next.progress)||0));
-  if(next.status==="Completed"&&next.progress<100&&!(patch&&typeof patch.progress==="number"))next.progress=100;
-  list[idx]=next;
-  setLibraryItems(list);
-  return next;
-}
-
-function renderLibrary(){
-  if(!$("lx"))return;
-  var list=getLibraryItems().map(normalizeLibEntry);
-  var playing=0,completed=0,sumPct=0;
-  list.forEach(function(item){
-    if(item.status==="Playing")playing++;
-    if(item.status==="Completed")completed++;
-    sumPct+=item.progress;
-  });
-  if($("lib-total"))$("lib-total").textContent=String(list.length);
-  if($("lib-playing"))$("lib-playing").textContent=String(playing);
-  if($("lib-completed"))$("lib-completed").textContent=String(completed);
-  if($("lib-avg"))$("lib-avg").textContent=(list.length?Math.round(sumPct/list.length):0)+"%";
-
-  var cats=[];
-  list.forEach(function(item){if(cats.indexOf(item.category)<0)cats.push(item.category)});
-  if($("lcd")){
-    $("lcd").innerHTML="";
-    cats.forEach(function(c){var o=document.createElement("option");o.value=c;$("lcd").appendChild(o)});
-  }
-  if($("lcfilter")){
-    $("lcfilter").innerHTML="";
-    if(cats.length>1){
-      ["All"].concat(cats).forEach(function(c){
-        var b=document.createElement("button");
-        b.type="button";
-        b.textContent=c;
-        b.className=(c==="All"?!libCatFilter:libCatFilter===c)?"":"g";
-        b.onclick=function(){libCatFilter=c==="All"?"":c;renderLibrary()};
-        $("lcfilter").appendChild(b);
-      });
-    }
-  }
-
-  var q=($("lq")&&$("lq").value?$("lq").value:"").trim().toLowerCase();
-  var sf=$("lsfilter")?$("lsfilter").value:"";
-  var filtered=list.filter(function(item){
-    if(libCatFilter&&item.category!==libCatFilter)return false;
-    if(sf&&item.status!==sf)return false;
-    if(!q)return true;
-    var hay=(item.name+" "+item.url+" "+item.category+" "+item.status+" "+item.difficulty+" "+item.saveSlot+" "+item.tags.join(" ")+" "+item.notes).toLowerCase();
-    return hay.indexOf(q)>-1;
-  });
-
-  $("lx").innerHTML="";
-  if(!filtered.length){
-    $("lx").innerHTML='<div class="card"><p class="note" style="margin:0">No games in your library yet. Use the form above to add a game, custom options, and progress.</p></div>';
-    return;
-  }
-
-  filtered.forEach(function(item){
-    var card=document.createElement("div");
-    card.className="card";
-
-    var top=document.createElement("div");
-    top.className="row";
-    top.style.justifyContent="space-between";
-    var title=document.createElement("b");
-    title.textContent=item.name;
-    var badge=document.createElement("span");
-    badge.className="status-badge"+(item.status==="Playing"?" status-playing":item.status==="Completed"?" status-completed":"");
-    badge.textContent=item.status+" \u2022 "+item.progress+"%";
-    top.append(title,badge);
-
-    var urlDiv=document.createElement("div");
-    urlDiv.className="note";
-    urlDiv.style.wordBreak="break-all";
-    urlDiv.textContent=item.url;
-
-    var track=document.createElement("div");
-    track.className="prog-track";
-    var fill=document.createElement("div");
-    fill.className="prog-fill";
-    fill.style.width=item.progress+"%";
-    track.appendChild(fill);
-
-    var pills=document.createElement("div");
-    pills.className="pill-row";
-    var pCat=document.createElement("span");pCat.className="pill";pCat.textContent="Cat: "+item.category;pills.appendChild(pCat);
-    if(item.difficulty){var pDiff=document.createElement("span");pDiff.className="pill";pDiff.textContent="Option: "+item.difficulty;pills.appendChild(pDiff)}
-    if(item.saveSlot){var pSlot=document.createElement("span");pSlot.className="pill";pSlot.textContent="Save: "+item.saveSlot;pills.appendChild(pSlot)}
-    if(item.sessions){var pSes=document.createElement("span");pSes.className="pill";pSes.textContent="Sessions: "+item.sessions;pills.appendChild(pSes)}
-    item.tags.forEach(function(tg){
-      var pt=document.createElement("span");pt.className="pill";pt.textContent="#"+tg;pills.appendChild(pt);
-    });
-
-    var noteBox=document.createElement("div");
-    noteBox.className="opt-box";
-    noteBox.innerHTML="<b>Notes &amp; Save Options:</b> <span class='note'>"+
-      ((item.notes||"No notes added yet.")+(item.lastPlayed?" \u2022 Updated "+item.lastPlayed:"")).replace(/&/g,"&amp;").replace(/</g,"&lt;")+
-      "</span>";
-
-    // Inline quick progress slider, status selector, and +/-10% buttons
-    var inlineBar=document.createElement("div");
-    inlineBar.className="lib-inline-bar";
-
-    var selStatus=document.createElement("select");
-    ["Backlog","Playing","Completed","On Hold","Dropped"].forEach(function(st){
-      var o=document.createElement("option");o.value=st;o.textContent=st;
-      if(item.status===st)o.selected=true;
-      selStatus.appendChild(o);
-    });
-    selStatus.onchange=function(){
-      updateLibItemById(item.id,{status:selStatus.value,lastPlayed:new Date().toLocaleDateString()});
-      renderLibrary();
-    };
-
-    var bMinus=document.createElement("button");
-    bMinus.type="button";bMinus.className="g";bMinus.textContent="-10%";
-    bMinus.onclick=function(){
-      var nextPct=Math.max(0,item.progress-10);
-      updateLibItemById(item.id,{progress:nextPct,lastPlayed:new Date().toLocaleDateString()});
-      renderLibrary();
-    };
-
-    var slider=document.createElement("input");
-    slider.type="range";slider.min="0";slider.max="100";slider.value=String(item.progress);
-    slider.setAttribute("aria-label","Progress slider for "+item.name);
-    slider.onchange=function(){
-      var v=Number(slider.value)||0;
-      var nextSt=v===100?"Completed":(item.status==="Backlog"&&v>0?"Playing":item.status);
-      updateLibItemById(item.id,{progress:v,status:nextSt,lastPlayed:new Date().toLocaleDateString()});
-      renderLibrary();
-    };
-
-    var bPlus=document.createElement("button");
-    bPlus.type="button";bPlus.className="g";bPlus.textContent="+10%";
-    bPlus.onclick=function(){
-      var nextPct=Math.min(100,item.progress+10);
-      var nextSt=nextPct===100?"Completed":(item.status==="Backlog"?"Playing":item.status);
-      updateLibItemById(item.id,{progress:nextPct,status:nextSt,lastPlayed:new Date().toLocaleDateString()});
-      renderLibrary();
-    };
-
-    inlineBar.append(selStatus,bMinus,slider,bPlus);
-
-    // Launch & utility actions
-    var actRow=document.createElement("div");
-    actRow.className="row";
-    actRow.style.marginTop="8px";
-
-    var bOpen=document.createElement("button");
-    bOpen.type="button";bOpen.textContent="Open in about:blank";
-    bOpen.onclick=function(){
-      updateLibItemById(item.id,{
-        status:item.status==="Backlog"?"Playing":item.status,
-        sessions:(item.sessions||0)+1,
-        lastPlayed:new Date().toLocaleDateString()
-      });
-      openAny(norm(item.url));
-      renderLibrary();
-    };
-
-    var bCopy=document.createElement("button");
-    bCopy.type="button";bCopy.className="g";bCopy.textContent="Copy";
-    bCopy.onclick=function(){copyText(item.url,bCopy)};
-
-    var bDl=document.createElement("button");
-    bDl.type="button";bDl.className="g";bDl.textContent="Download";
-    bDl.onclick=function(){downloadTarget(item.url,item.name,bDl)};
-
-    var bLog=document.createElement("button");
-    bLog.type="button";bLog.className="g";bLog.textContent="Log Session";
-    bLog.onclick=function(){
-      var nextPct=Math.min(100,item.progress+5);
-      updateLibItemById(item.id,{
-        status:nextPct===100?"Completed":"Playing",
-        progress:nextPct,
-        sessions:(item.sessions||0)+1,
-        lastPlayed:new Date().toLocaleDateString()
-      });
-      renderLibrary();
-    };
-
-    var bEdit=document.createElement("button");
-    bEdit.type="button";bEdit.className="g";bEdit.textContent="Edit";
-    bEdit.onclick=function(){
-      libEditId=item.id;
-      $("ln").value=item.name;
-      $("ll").value=item.url;
-      $("lc").value=item.category;
-      $("lstatus").value=item.status;
-      $("lpct").value=String(item.progress);
-      $("ldiff").value=item.difficulty;
-      $("lslot").value=item.saveSlot;
-      $("ltags").value=item.tags.join(", ");
-      $("lnotes").value=item.notes;
-      $("lsave").textContent="Update Game";
-      $("lcancel").classList.remove("hide");
-      $("ln").focus();
-    };
-
-    var bDel=document.createElement("button");
-    bDel.type="button";bDel.className="g";bDel.textContent="Delete";
-    bDel.onclick=function(){
-      var nextList=getLibraryItems().filter(function(x){return x.id!==item.id});
-      setLibraryItems(nextList);
-      if(libEditId===item.id)resetLibForm();
-      renderLibrary();
-    };
-
-    actRow.append(bOpen,bCopy,bDl,bLog,bEdit,bDel);
-    card.append(top,urlDiv,track,pills,noteBox,inlineBar,actRow);
-    $("lx").appendChild(card);
-  });
-}
-
-if($("lsave")){
-  $("lsave").onclick=function(){
-    var rawUrl=($("ll").value||"").trim();
-    var rawName=($("ln").value||"").trim();
-    if(!rawUrl)return;
-    var name=rawName;
-    if(!name){try{name=new URL(norm(rawUrl)).hostname}catch(e){name=rawUrl}}
-    var tagsArr=($("ltags").value||"").split(",").map(function(x){return x.trim()}).filter(Boolean);
-    var entry=normalizeLibEntry({
-      id:libEditId||undefined,
-      name:name,
-      url:rawUrl,
-      category:($("lc").value||"").trim()||"General",
-      status:$("lstatus").value||"Backlog",
-      progress:Number($("lpct").value)||0,
-      difficulty:($("ldiff").value||"").trim(),
-      saveSlot:($("lslot").value||"").trim(),
-      tags:tagsArr,
-      notes:($("lnotes").value||"").trim(),
-      lastPlayed:new Date().toLocaleDateString()
-    });
-    var list=getLibraryItems();
-    if(libEditId){
-      var idx=list.findIndex(function(x){return x.id===libEditId});
-      if(idx>-1){
-        entry.sessions=list[idx].sessions||0;
-        list[idx]=entry;
-      }else{
-        list.push(entry);
-      }
-    }else{
-      list.push(entry);
-    }
-    setLibraryItems(list);
-    resetLibForm();
-    renderLibrary();
-  };
-}
-if($("lcancel"))$("lcancel").onclick=resetLibForm;
-if($("lpaste")){
-  $("lpaste").onclick=function(){
-    if(navigator.clipboard&&navigator.clipboard.readText){
-      navigator.clipboard.readText().then(function(t){if($("ll"))$("ll").value=t.trim()}).catch(function(){});
-    }
-  };
-}
-if($("lq"))$("lq").addEventListener("input",renderLibrary);
-if($("lsfilter"))$("lsfilter").addEventListener("change",renderLibrary);
-window.addEventListener("storage",function(e){
-  if(e.key===LIB_KEY)renderLibrary();
-});
-
-/* =====================================================
    SAVED LISTS (GAMES & LINKS)
    ===================================================== */
 function parse(txt){
@@ -1601,10 +1912,9 @@ mkList("k","links","Add link",LINKS,{clickSync:true});
 
 function getCombinedEntries(query){
   var q=(query||"").trim().toLowerCase();
-  var libAll=getLibraryItems().map(function(x){return {src:"Library",c:x.category||"General",n:x.name,l:x.url}});
   var gAll=parse(GAMES).concat(ls("games")||[]).map(function(x){return {src:"Games",c:x.c||"Other",n:x.n,l:x.l}});
   var lAll=parse(LINKS).concat(ls("links")||[]).map(function(x){return {src:"Links",c:x.c||"Other",n:x.n,l:x.l}});
-  return libAll.concat(gAll,lAll).filter(function(item){
+  return gAll.concat(lAll).filter(function(item){
     return !q||(item.n+" "+item.c+" "+item.l+" "+item.src).toLowerCase().indexOf(q)>-1;
   });
 }
